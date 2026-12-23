@@ -1,6 +1,7 @@
 // Casas con nombre propio fuera del Mercadal: cada una dibujada a mano mirando fotos (solo referencia). Clave: parcela del Catastro, o la esquina de la fachada si no la hay.
 import {acabado,color} from './kit.js';
 import {FACHADA} from './fachadas.js';
+import {senceres} from './modernistes.js';
 // puertas por las que se entra de verdad: punto en la fachada y punto de salida
 export const PUERTAS={}; const puerta=(k,F,u)=>{ const a=F.P(u,0,0),b=F.P(u,0,1.25); PUERTAS[k]={p:[a[0],a[2]],s:[b[0],b[2]]}; };
 const HI='#26262a',VI='#4d5d6c',VI2='#7f919c';
@@ -123,5 +124,6 @@ S['-51,217']=arcoCarme('#e6cf9a',1); S['-55,212']=arcoCarme('#d9a878',0);
 S['9,247']=S['0,252']=S['-7,257']=S['-20,236']={c:'#d8c3a0',a:1,f(K){ const {F,D,R,W,H,pb,hp,pis}=K,n=Math.max(1,Math.round(W/2.9)); for(let j=0;j<pis;j++){ const v=pb+.3+j*hp; F.caja(0,W,v-.22,v-.05,0,.14,'#8c5a3c'); for(let i=0;i<n;i++){ const c=(i+.5)*W/n; vano(K,c,v+.4,1.7,1.5,{marco:'#efe4cc',hoja:'#4a4a4c',baja:.3+.2*((i+j)%2)}); } } F.caja(-.05,W+.05,H-.15,H+.35,-.2,.3,'#8c5a3c'); F.caja(0,W,3.05,3.35,0,1.4,'#8c3a30',true); if(W>8.5){ R.texto(F,W/2-2.6,W/2+2.6,3.36,4.02,.16,'HOTEL GAUDÍ','#fbf4ea','#8c3a30','bold 60px Georgia'); D.caja(.3,.45,5,8.2,.1,1,'#24508c'); } }};
 // ---- casa naranja del raval del Pallol
 S['1680802']={c:'#d9562f',a:1,f(K){ const {F,D,T,W,H,pb,hp,pis}=K,A='#f0b030',n=Math.max(1,Math.round(W/2.9)); for(const u of [0,W-.4])F.caja(u,u+.4,pb,H-.3,.012,.1,A); F.caja(0,W,pb-.25,pb+.08,0,.2,A); for(let j=0;j<pis;j++)for(let i=0;i<n;i++){ const c=(i+.5)*W/n,v=pb+.35+j*hp,h=Math.min(2.15,hp-.75); F.plano(c-.85,c+.85,v-.05,v+h+.35,.03,A); vano(K,c,v,1.05,h,{marco:'#f6d890',hoja:'#6b3a26',per:'#7a4a30',baja:.2+.25*((i+j)%3)/2}); D.arco(c,v+h+.3,.0,.24,.03,.09,A,0,Math.PI,8); if(j<2){ F.caja(c-.95,c+.95,v-.15,v,0,.62,A); T.balcon(D,c-.95,c+.95,v,{fondo:.62,losa:A,paso:.15,hierro:HI}); } } T.cornisa(F,0,W,H-.3,A,.55,.4); T.balaustrada(F,.1,W-.1,H+.1,A,.15,.8); }};
+senceres(S,{vano,curvo,flor});
 const enTeatro=p=>{ let r=false; for(let i=0,j=8;i<9;j=i++){ const a=TEATRO[i],b=TEATRO[j]; if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])r=!r; } return r; };
 export const singular=(ref,a,d)=>d&&enTeatro(d)?teatro:S[ref]||S[Math.round(a[0])+','+Math.round(a[1])]||null;

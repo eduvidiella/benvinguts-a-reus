@@ -68,7 +68,7 @@ const {malla,rotulos,detalle,fino,sombras,rotulos2,pavimento,cierres,luzCalles,t
 const fijos=[],cerca=[]; const trozo=(g,l)=>{ const m=new T.Mesh(g,mundo); m.castShadow=m.receiveShadow=true; m.matrixAutoUpdate=false; esc.add(m); fijos.push(m); g.computeBoundingSphere(); ligera(g); m.userData.e=g.boundingSphere; if(l){ cerca.push([m,g.boundingSphere.center,g.boundingSphere.radius,l]); } };
 for(const g of malla.trozos(30))trozo(g,0); for(const g of detalle.trozos(18))trozo(g,TACTIL?38:64); for(const g of fino.trozos(12))trozo(g,TACTIL?18:36); for(const g of mob.m.trozos(26))trozo(g,TACTIL?60:100);
 { const s=suelos(); s.traverse(o=>o.renderOrder=600); pavimento.traverse(o=>o.renderOrder=590); esc.add(rotulos.malla(),rotulos2.malla(),s,pavimento); } for(const l of [mob.luz,luzCalles])esc.add(new T.Mesh(l.geo(),new T.MeshBasicMaterial({vertexColors:true})));
-for(const x of [malla,detalle,fino,mob.m])x.p=x.n=x.c=x.i=x.a=null; // ya estan en la grafica: libera memoria
+for(const x of [malla,detalle,fino,mob.m])x.tira(); // ya estan en la grafica: libera memoria
 await avis(.62,.8); const locales=mallaInterior(TACTIL); ren.initTexture(locales.material.uniforms.t.value); esc.add(sombras,locales); prepara(solidos,[...columnas,...circulos],cajas,ciu.paredes); for(const q of [...mallaSombras().children])sombras.add(q);
 // ---- gente
 const sentados=[];

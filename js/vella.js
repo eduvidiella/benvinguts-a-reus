@@ -33,3 +33,14 @@ export function pallol(X,{paredes,circulos,cajas,libre}){ const {m,d,R,luz,mob}=
   for(const s of [-1,1])for(const u of [-1.2,1.2]){ const p=V.P(u*1.9,0,s*1.5); if(!libre(p[0],p[2],.6))continue; m.caja(p[0],0,p[2],1.2,.55,1.2,'#b9b4aa',g); copa(m,p[0],1.05,p[2],.7,.6,acabado('#5f8a4b',5),1.25,8,6); hojas(d,p[0],1.05,p[2],.7,.6,['#74a058','#5f8a4b'],24,.24); cajas.push({x:p[0],z:p[2],hx:.62,hz:.62,g,h:1.6}); }
   // cubo negro del acceso
   for(const [x,z] of [[148.5,-39],[150,-36],[146,-41]])if(libre(x,z,1.6)){ m.caja(x,0,z,2.6,2.9,2.2,'#26272b',g); for(const s of [1,-1]){ const M=new Marco(m,x-Math.cos(g)*1.2+Math.sin(g)*1.12*s,z+Math.sin(g)*1.2+Math.cos(g)*1.12*s,ux,uz); } const M=new Marco(m,x-ux*1.3-(-uz)*-1.12*0-uz*1.11,z-uz*1.3+ux*1.11,ux,uz); R.texto(M,.3,2.3,1.9,2.5,.02,'el Pallol','#f4efe2','#26272b','bold 60px Georgia'); cajas.push({x,z,hx:1.35,hz:1.15,g,h:3.2}); break; } }
+
+// Font de les Bugaderes, a la placa de les Basses: pica de granit, brolladors i tres figures de bronze (interpretacio propia)
+export function bugaderes(X,{cajas,circulos}){ const {m,d}=X,x=-107.4,z=75,g=Math.atan2(.96,.28),GR=acabado('#b9b2a8',2),GR2='#a59d92',BR='#46524e',BR2='#38423f',c=Math.cos(g),s=Math.sin(g),q=(a,b)=>[x+c*a+s*b,z-s*a+c*b],C=(a,y,b,w,h,e,k)=>{ const p=q(a,b); m.caja(p[0],y,p[1],w,h,e,k,g); };
+  for(const b of [-.92,.92]){ C(0,0,b,4.6,.5,.26,GR); C(0,.5,b,4.7,.07,.36,GR2); } for(const a of [-2.17,2.17]){ C(a,0,0,.26,.5,1.6,GR); C(a,.5,0,.36,.07,1.6,GR2); } C(0,.05,0,4.2,.32,1.6,'#6fb0b4');
+  C(.75,.05,0,1.7,.78,.95,GR); C(-1.35,.05,.1,.8,.7,.8,GR);
+  const dona=(a,b,y,k,gir,cistell)=>{ const p=q(a,b),B=(r0,r1,y0,y1,n=8,h=BR)=>m.prisma(p[0],p[1],r0*k,r1*k,y+y0*k,y+y1*k,n,h); B(.2,.17,0,.5); B(.17,.23,.5,.85); B(.23,.15,.85,1.1); B(.15,.2,1.1,1.36); B(.2,.07,1.36,1.46); B(.06,.06,1.44,1.54,6); m.bola(p[0],y+1.64*k,p[1],.12*k,BR,8,6,1.2); m.bola(p[0]-Math.sin(gir)*.07,y+1.68*k,p[1]-Math.cos(gir)*.07,.11*k,BR2,7,5);
+    const br=(e,y0,y1,f)=>{ const l=Math.cos(gir),t=Math.sin(gir); for(let i=0;i<5;i++){ const u=i/4; m.bola(p[0]+l*e*(.2+.06*Math.sin(u*3.1))*k+t*f*u*k,y+(y0+(y1-y0)*u)*k,p[1]-t*e*(.2+.06*Math.sin(u*3.1))*k+l*f*u*k,.055*k,BR,5,4); } };
+    if(cistell===1){ br(-1,1.36,1.82,0); br(1,1.36,1.82,0); m.prisma(p[0],p[1],.17*k,.27*k,y+1.8*k,y+2*k,9,BR2); m.bola(p[0],y+2.02*k,p[1],.2*k,BR,7,4,.6); } else if(cistell===2){ br(-1,1.36,.95,.22); br(1,1.36,.95,.22); const t=[p[0]+Math.sin(gir)*.32*k,p[1]+Math.cos(gir)*.32*k]; m.prisma(t[0],t[1],.15*k,.24*k,y+.86*k,y+1.06*k,9,BR2); } else { br(-1,1.36,.75,.02); br(1,1.36,.8,.12); } };
+  dona(.42,-.05,.83,1.02,g+1.57,1); dona(1.12,.08,.83,.96,g+1.9,2); dona(-1.35,.1,.75,.88,g+1.2,0);
+  for(const [a,b,h] of [[-.45,-.45,1.25],[-.35,.4,.95],[1.85,-.35,.9]]){ const p=q(a,b); d.prisma(p[0],p[1],.05,.02,.36,h,6,'#e4f4f4'); d.bola(p[0],h,p[1],.075,'#f4fcfc',5,4); d.prisma(p[0],p[1],.2,.08,.37,.42,8,'#d4ecec'); }
+  cajas.push({x,z,hx:2.35,hz:1.1,g,h:.6}); void circulos; }

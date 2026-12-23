@@ -28,6 +28,7 @@ export class Malla{
   static fija(v){ return new Fija(v); }
   static crece(v){ return new Crece(v); }
   nv(){ return this.p.length/3; }
+  tira(){ this.p=this.n=this.c=this.i=this.a=null; }
   constructor(){ this.p=[]; this.n=[]; this.c=[]; this.i=[]; this.a=[]; }
   tri(a,b,c,k,kb,kc){
     const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
@@ -69,6 +70,8 @@ class Fija extends Malla{
   // normal y color ya en bytes, de cuatro en cuatro (el cuarto del color es el tipo de superficie): 28 bytes por vertice y copia directa a la grafica
   reserva(v){ this.p=new Float32Array(v*3); this.n=new Int8Array(v*4); this.c=new Uint8ClampedArray(v*4); this.i=new Uint32Array(v*2); this.a=null; this.vistas(); }
   vistas(){ this.nw=new Int32Array(this.n.buffer); this.cw=new Int32Array(this.c.buffer); }
+  // ya esta todo en la grafica: suelta tambien las vistas, que si no retienen la memoria entera
+  tira(){ this.p=this.n=this.c=this.i=this.a=this.nw=this.cw=this.ma=null; }
   vacia(){ this.max=Math.max(this.max,this.V); this.V=this.I=0; return this; }
   nv(){ return this.V; }
   nor(v,x,y,z){ const q=v*4,n=this.n; n[q]=Math.round(x*127); n[q+1]=Math.round(y*127); n[q+2]=Math.round(z*127); }

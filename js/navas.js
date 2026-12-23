@@ -1,7 +1,7 @@
 // Interior de la Casa Navàs. Los elementos (vestibulo dorado, escalera, ventanal, claraboya, galeria de piedra, mosaicos, arrimaderos y muebles) siguen
 // las fotos de Wikimedia Commons, solo como referencia visual; la distribucion de las salas es imaginada. Se levanta la primera vez que se entra y, dentro, solo se dibuja la casa.
 import * as T from '../lib/three.module.js';
-import {Malla,Marco,color,acabado,azar,semilla,elige} from './kit.js';
+import {Malla,Marco,color,acabado,azar,semilla,elige,ligera} from './kit.js';
 import {talla} from './talla.js';
 export const OX=2000,OZ=2000,Y=2.89; const PI=Math.PI,dentroDe=(x,z)=>Math.abs(x-OX)<30&&Math.abs(z-OZ+6)<30;
 export const enNavas=dentroDe;
@@ -139,8 +139,8 @@ export function construyeNavas({esc,mundo,tactil,persona,anima,aspecto}){ const 
   // claridad de color que el ventanal deja en el suelo
   const reflejo=(()=>{ const g=new T.PlaneGeometry(4.6,7.4); g.rotateX(-PI/2); g.rotateY(0); const q=new T.Mesh(g,new T.MeshBasicMaterial({map:Lz.ventanal,transparent:true,opacity:.24,blending:T.AdditiveBlending,depthWrite:false})); const u=g.attributes.uv; for(let i=0;i<u.count;i++){ const a=u.getX(i),b=u.getY(i); u.setXY(i,b,1-a); } q.position.set(X(-1.9),Y+.025,Z(-11.2)); return q; })();
   // ---------- a la grafica
-  const malla=new T.Mesh(m.geo(),mundo); malla.receiveShadow=true; malla.frustumCulled=false; const lz=new T.Mesh(luz.geo(),new T.MeshBasicMaterial({vertexColors:true})); G.add(malla,lz,reflejo);
+  const gN=m.geo(); ligera(gN); m.tira(); const malla=new T.Mesh(gN,mundo); malla.receiveShadow=true; malla.frustumCulled=false; const lz=new T.Mesh(luz.geo(),new T.MeshBasicMaterial({vertexColors:true})); G.add(malla,lz,reflejo);
   const VID={ventanal:1.25,claraboya:1.12,azul:1.05,margaritas:1,arbol:1}; for(const [k,L] of lotes){ const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(L.p,3)); g.setAttribute('normal',new T.Float32BufferAttribute(L.n,3)); g.setAttribute('uv',new T.Float32BufferAttribute(L.u,2)); const M=VID[k]?new T.MeshBasicMaterial({map:Lz[k],color:new T.Color().setScalar(VID[k]),side:T.DoubleSide}):new T.MeshLambertMaterial({map:Lz[k]}); const o=new T.Mesh(g,M); o.receiveShadow=!VID[k]; G.add(o); }
   // visitas: una guia con su grupo, quien mira la claraboya y quien pasea la vista por el salon
   const gente=[]; for(const [x,z,g,tipo,pose] of [[1.2,-8.2,-2.2,'traje','charla'],[-.4,-9.3,.9,'turista','mira'],[-.9,-8.1,1.3,'mayor','escucha'],[.1,-7.1,2.5,'joven','foto'],[-2.6,-13.6,-1.57,'turista','foto'],[1.9,-14.6,.2,'joven','mira'],[11.2,-9.6,2.4,'mayor','mira'],[6.3,-15.9,2.9,'turista','mira'],[1.6,4.2,-2.4,'traje','mira']]){ const o=persona(aspecto(tipo)); o.userData.pose=pose; o.position.set(X(x),z>0?0:Y,Z(z)); o.rotation.y=g; o.traverse(q=>{q.castShadow=false;}); G.add(o); gente.push(o); circulos.push({x:X(x),z:Z(z),r:.3,h:(z>0?0:Y)+2}); }
-  for(const c of [...circulos,...cajas])if(c.z<OZ-5&&c.h<3.4)c.h+=Y; esc.add(G); return {G,gente,solidos,circulos,cajas,paso(dt){ for(const o of gente)anima(o,dt); },tri:m.nv()}; }
+  for(const c of [...circulos,...cajas])if(c.z<OZ-5&&c.h<3.4)c.h+=Y; esc.add(G); return {G,gente,solidos,circulos,cajas,paso(dt){ for(const o of gente)anima(o,dt); }}; }
