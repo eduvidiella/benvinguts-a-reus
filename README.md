@@ -2,7 +2,7 @@
 
 Un passeig en 3D pel centre de Reus, directament al navegador: ordinador o mòbil, sense instal·lar res.
 
-La plaça del Mercadal, la plaça de Prim, la Llibertat, el parc de Sant Jordi, el Pallol, les Peixateries Velles, l'avinguda del Doctor Vilaseca, la plaça del Nen de les Oques... I es pot entrar a la Casa Navàs, al Mercat Central, al Teïna i a la taverna del Despertaferro.
+La plaça del Mercadal, la plaça de Prim, la Llibertat, el parc de Sant Jordi, el Pallol, les Peixateries Velles, l'avinguda del Doctor Vilaseca, la plaça del Nen de les Oques... I es pot entrar a la Casa Navàs, a la Prioral de Sant Pere, al Teatre Fortuny, al Gaudí Centre, al Mercat Central, al Cafè de Reus, al Viena, a Tomàs Barberà, al Teïna i a la taverna del Despertaferro.
 
 ## Com es juga
 
@@ -16,7 +16,7 @@ La plaça del Mercadal, la plaça de Prim, la Llibertat, el parc de Sant Jordi, 
 | M | so |
 | Mòbil | polze esquerre per moure's, dret per mirar |
 
-Per entrar en un lloc, camina cap a la porta.
+Per entrar en un lloc, camina cap a la porta amb la catifa vermella.
 
 ## En local
 
