@@ -24,6 +24,7 @@ export const ligera=g=>{ const f=function(){ this.array=null; }; for(const k in 
 function copiaL(us,n,p,m,c,a,P,N,C){ for(let k=0;k<n;k++){ const u=us[k]|0,v=u*3|0,e=k*3|0,f=k*4|0; P[e]=p[v];P[e+1]=p[v+1];P[e+2]=p[v+2]; N[f]=(m[v]*127+128.5|0)-128; N[f+1]=(m[v+1]*127+128.5|0)-128; N[f+2]=(m[v+2]*127+128.5|0)-128; const r=c[v],g=c[v+1],b=c[v+2]; C[f]=r>=1?255:r*255+.5|0; C[f+1]=g>=1?255:g*255+.5|0; C[f+2]=b>=1?255:b*255+.5|0; C[f+3]=(a[u]|0)*25; } }
 function hazGeo(P,N,C,idx,n){ const g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(P,3)); g.setAttribute('normal',new T.BufferAttribute(N,4,true)); g.setAttribute('color',new T.BufferAttribute(C,4,true)); g.setIndex(n>65535?new T.BufferAttribute(new Uint32Array(idx),1):new T.BufferAttribute(new Uint16Array(idx),1)); return g; }
 export class Malla{
+  static celda(l){ let v=0,i=0; for(const s of l){v+=s[0].V;i+=s[0].I;} const m=new Fija(16); m.tope=v; m.p=new Float32Array(v*3); m.n=new Int8Array(v*4); m.c=new Uint8ClampedArray(v*4); m.i=new Uint32Array(i); m.vistas(); m.acaba=()=>hazGeo(m.p,m.n,new Uint8Array(m.c.buffer),m.i,v); return m; }
   static fija(v){ return new Fija(v); }
   static crece(v){ return new Crece(v); }
   nv(){ return this.p.length/3; }
@@ -91,7 +92,10 @@ class Fija extends Malla{
 }
 // Almacen que crece: para lo que se monta una sola vez. Gasta la mitad que las listas y apenas deja basura
 class Crece extends Fija{
-  constructor(v=12000){ super(v); }
+  constructor(v=12000){ super(v); this.dif=null; }
+  // con "dif" las piezas estampadas no se escriben: se apuntan por celdas y cada celda se hace al acercarse
+  difiere(t){ this.dif=new Map(); this.dt=t; }
+  estampa(M,x,y,z,g,s=1,k=null){ if(!this.dif)return super.estampa(M,x,y,z,g,s,k); if(!M.V)return; const c=Math.floor(x/this.dt)*4096+Math.floor(z/this.dt); let l=this.dif.get(c); if(!l)this.dif.set(c,l=[]); l.push([M,x,y,z,g,s,k]); }
   cabe(n){ if(this.V+n<=this.tope)return true; const v=Math.ceil(this.tope*(this.tope>1e6?1.15:1.6))+n,mas=(a,t)=>{ const b=new a.constructor(t); b.set(a); return b; }; this.p=mas(this.p,v*3); this.n=mas(this.n,v*4); this.c=mas(this.c,v*4); this.i=mas(this.i,v*2); this.vistas(); this.ma=null; this.tope=v; return true; }
   geo(){ const us=new Uint32Array(this.V); for(let k=0;k<us.length;k++)us[k]=k; return this.saca(us,this.i.subarray(0,this.I)); }
   trozos(t){ const {p,i:I,I:N}=this,z=new Map(),q=new Int32Array(N/3),cu=[]; for(let k=0,f=0;k<N;k+=3,f++){ const a=I[k]*3,b=I[k+1]*3,c=I[k+2]*3,g=Math.floor((p[a]+p[b]+p[c])/3/t)*1000+Math.floor((p[a+2]+p[b+2]+p[c+2])/3/t); let o=z.get(g); if(o===undefined){o=cu.length;z.set(g,o);cu.push(0);} q[f]=o; cu[o]++; }
