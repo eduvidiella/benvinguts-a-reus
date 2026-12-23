@@ -10,7 +10,7 @@ export const solidos=[]; // {p:poligono,y0,y1}  para camara y paredes
 export const columnas=[]; // {x,z,r,h}
 
 export function construye(){
-  const m=Malla.crece(300000),R=new Rotulos(); m.sombrea=true;
+  const m=Malla.crece(430000),R=new Rotulos(); m.sombrea=true;
   // ---------- piezas de fachada
   function ventana(F,u,v,w,h,o={}){ const {marco='#e8dcc4',hoja=MADERA,vidrio=VIDRIO,persiana=null,baja=.45,g=.13,n=0}=o;
     if(marco){ F.caja(u-w/2-g,u-w/2,v,v+h,n,n+.09,marco); F.caja(u+w/2,u+w/2+g,v,v+h,n,n+.09,marco); F.caja(u-w/2-g-.04,u+w/2+g+.04,v+h,v+h+g*1.3,n,n+.13,marco); }
@@ -137,7 +137,7 @@ export function construye(){
     const F=Marco.entre(m,A,B); frentes.push([A,B]); cuerpo(p,H,G,{porche:h0,fondo:2.6,A,B:[-8.8,-27.4],pared0:'#4b3b3a',techo:'#a89a8a'});
     const lado=(F,us,L)=>{ for(const [v,b] of [[4.4,1],[8.1,0],[11.4,0]]){ F.caja(0,L,v+3,v+3.3,0,.12,W); for(const u of us){ ventana(F,u,v,1.05,2.4,{marco:W,hoja:'#a8683a',persiana:v>5&&v<9?'#5fae8a':null,baja:.3,g:.22}); F.caja(u-.85,u+.85,v+2.6,v+2.95,0,.24,W); if(!b)balcon(F,u-.95,u+.95,v,{losa:W}); } } F.caja(0,L,h0,h0+.3,0,.2,W); cornisa(F,0,L,H-.75,W,.7,.6); };
     lado(F,[1.25,3.65],F.L); F.caja(0,.3,h0,H-.7,0,.14,W); balcon(F,.05,F.L,4.4,{losa:W,fondo:.95});
-    R.texto(F,.5,F.L-.1,4.95,5.35,1.0,'RESTAURANT FLORIDA','#e6cf5a','#2b2a2e','bold 60px Arial');
+    R.texto(F,.5,F.L-.1,4.95,5.35,1.0,'RESTAURANT','#e6cf5a','#2b2a2e','bold 60px Arial');
     for(let i=0;i<7;i++){ const S=Marco.entre(m,arco[i],arco[i+1]); S.caja(-.02,S.L+.02,h0,h0+.3,0,.2,W); S.caja(-.05,S.L+.05,4.24,4.4,0,.95,W); S.caja(-.05,S.L+.05,5.35,5.4,.88,.94,HIERRO,true); for(let u=.05;u<S.L;u+=.24)S.caja(u,u+.035,4.4,5.4,.9,.93,HIERRO,true);
       for(const v of [4.5,8.1,11.4]){ if(i%2){ S.plano(-.02,S.L+.02,v+.4,v+2.4,.05,VIDRIO,VIDRIO2);} else S.caja(0,S.L,v,v+3,0,.14,W); S.caja(-.02,S.L+.02,v+2.4,v+2.7,0,.18,W); S.caja(-.02,S.L+.02,v-.1,v+.4,0,.12,W);} cornisa(S,-.05,S.L+.05,H-.75,W,.7); S.caja(0,S.L,H,H+.8,-.2,.05,W,true); } F.caja(0,F.L,H,H+.8,-.2,.05,W,true);
     pilares(F,[.35,2.5,4.75],h0,{hex:W,ancho:.3}); { const q=[-8.95,-28.4]; m.caja(q[0],0,q[1],.7,h0,.7,W); columnas.push({x:q[0],z:q[1],r:.42,h:h0}); }
@@ -172,9 +172,8 @@ export function construye(){
     // TORRE de esquina
     { const p=F.P(.75,0,-.55),x=p[0],z=p[2]; m.prisma(x,z,.3,.27,h0+.45,7.1,8,S3); m.prisma(x,z,.27,.95,7.1,7.9,8,S2); m.prisma(x,z,.95,.95,7.9,8.2,8,S3); m.prisma(x,z,.82,.82,8.2,15.4,8,S); for(let i=0;i<8;i++){ const a=i/8*6.283+.393; for(const v of [8.9,11.6,13.6])m.caja(x+Math.cos(a)*.75,v,z+Math.sin(a)*.75,.26,v>13?1:1.5,.08,'#4a4f56',-a+Math.PI/2); } for(const v of [11,13.2,15.4])m.prisma(x,z,.95,.95,v,v+.25,8,S3); m.prisma(x,z,.85,.72,15.65,16,8,S3);
       for(let i=0;i<8;i++){const a=i/8*6.283; m.prisma(x+Math.cos(a)*.62,z+Math.sin(a)*.62,.05,.04,16,17.2,4,'#4c5a58'); m.prisma(x+Math.cos(a)*.8,z+Math.sin(a)*.8,.13,0,17,17.4,4,'#4c5a58');} m.prisma(x,z,.07,.04,16,19.3,4,HIERRO); m.caja(x,18.2,z,.95,.14,.12,HIERRO,.6); m.caja(x,18.34,z,.08,.7,.5,HIERRO,.6); m.caja(x+.2,19,z,.55,.3,.05,HIERRO,.6);
-      // bandera colgando, como en la foto de noviembre de 2026
-      const N=Marco.entre(m,[p[0]-F.ux*.38-F.uz*.9,p[2]-F.uz*.38+F.ux*.9],[p[0]+F.ux*.38-F.uz*.9,p[2]+F.uz*.38+F.ux*.9]); N.caja(0,.76,8.4,15.3,0,.05,'#e6b432',true); for(let i=0;i<4;i++)N.caja(.085+i*.17,.17+i*.17,8.4,15.3,.05,.06,'#bf3a34'); }
-    // lateral de Carrer de Jesus
+      }
+    // lateral de Carrer de Jesús
     const J=Marco.entre(m,[-36.7,46.9],[-13.2,26.7]); frentes.push([[-36.7,46.9],[-25.3,37.1]],[[-25.3,37.1],[-13.2,26.7]]); gal(J,rep(14,2,J.L-3)); for(const u of [8,13,18,J.L-6])orn(J,u,h0+.7,1,2.2); for(let u=1;u<J.L-3;u+=1.3)J.caja(u,u+.4,1.2+(Math.round(u)%3)*.7,1.6+(Math.round(u)%3)*.7,0,.12,S3); cornisa(J,0,J.L-.6,11.3,S3,.5); for(let u=2.5;u<J.L-3;u+=4)m.bola(...J.P(u,12,-.3),.22,S2,5,4); }
 
   // ===================== NUMEROS 4, 5 Y 6 (soportales junto a la Casa Navas)
@@ -205,9 +204,9 @@ export function construye(){
       const S=Marco.entre(m,B,[3.8,37.2]); S.caja(1,2.2,4.9-.9,5.9-.7,.55,.65,'#2fd06a',true); S.caja(1.2,2.0,4.6,4.75,0,.6,HIERRO); frentes.push([B,[3.8,37.2]]); for(const v of [8.1,11.2]){ventana(S,2,v,1,2.1,{marco:M});balcon(S,1.1,2.9,v,{fondo:.5});} } 
     for(const id of [1223486867,1223486866,1227039145,721766667,1227039097,1227039134]){ const f=frentes[frentes.length-1]; } }
   // tiendas al fondo de los soportales del sureste
-  for(const [A,B,t,c,f] of [[[40.4,-2.9],[34.8,2.2],'PATATERIA','#7a4a2c',2.6],[[34.8,2.2],[28.6,8.1],'CORREUS','#c9a02c',2.6],[[25.9,10.7],[18.4,17.8],'DITALY','#2f5d43',2.6],[[18.4,17.8],[15.1,21],'VERMUTERIA','#7c2f2a',2.6],[[15.1,21],[10.8,25.1],'CUINA DE PLAÇA','#3a4a58',2.6],[[10.8,25.1],[7.1,28.6],'POKÉ','#2f6d6a',2.6]]){ const F=Marco.entre(m,A,B),D=new Marco(m,F.P(0,0,-f)[0],F.P(0,0,-f)[2],F.ux,F.uz); escaparate(D,.35,F.L-.35,3,{marco:c}); R.texto(D,.8,F.L-.8,3.02,3.5,.1,t,'#fff3da',c,'bold 60px Arial'); }
+  for(const [A,B,t,c,f] of [[[40.4,-2.9],[34.8,2.2],'PATATERIA','#7a4a2c',2.6],[[34.8,2.2],[28.6,8.1],'COMPÀ CALABRESE','#8c3b2a',2.6],[[25.9,10.7],[18.4,17.8],'DITALY','#2f5d43',2.6],[[18.4,17.8],[15.1,21],'VERMUTERIA','#7c2f2a',2.6],[[15.1,21],[10.8,25.1],'CUINA DE PLAÇA','#3a4a58',2.6],[[10.8,25.1],[7.1,28.6],'POKÉ','#2f6d6a',2.6]]){ const F=Marco.entre(m,A,B),D=new Marco(m,F.P(0,0,-f)[0],F.P(0,0,-f)[2],F.ux,F.uz); escaparate(D,.35,F.L-.35,3,{marco:c}); R.texto(D,.8,F.L-.8,3.02,3.5,.1,t,'#fff3da',c,'bold 60px Arial'); }
 
-  // ===================== CASA entre Carrer Major i Carrer de Jesus (crema con despiece)
+  // ===================== CASA entre Carrer Major i Carrer de Jesús (crema con despiece)
   { const e=E(176876211),A=[-3.1,38.6],B=[-11,31.1],F=frente(e.id,A,B),L=F.L,H=13.2,c='#e4d3b0',M='#efe5cc'; cuerpo(e.p,H,c); F.caja(0,L,0,3.9,0,.1,'#d9cbb0'); F.caja(-.1,L+.1,3.9,4.2,0,.3,M); for(const k of [0,L-1.6])for(let v=4.4;v<12.5;v+=.6)for(let i=0;i<2;i++)F.caja(k+i*.8+.03,k+i*.8+.77,v,v+.54,0,.06,(i+Math.round(v/.6))%2?'#c9ac7c':'#d5ba8c');
     for(const v of [4.5,7.5,10.2]){ for(const [x0,x1,n] of [[4,7,.95],[3.6,7.4,.55]])F.caja(x0,x1,v-.1,v+2.75,0,n,x0>3.8?c:M); for(const u of [4.75,6.25])F.plano(u-.62,u+.62,v+.7,v+2.25,.97,VIDRIO,'#9fb2b8'); for(const u of [4.05,5.45,6.85])F.caja(u,u+.1,v+.6,v+2.4,.9,1,M); F.caja(3.95,7.05,v+2.35,v+2.6,0,1.05,M); F.caja(3.95,7.05,v+.45,v+.65,0,1.02,M); }
     for(const v of [4.5,7.6,10.3])for(const u of [2.6,8.4]){ventana(F,u,v,1.05,2,{marco:M,persiana:'#8b867c',baja:.5}); balcon(F,u-.9,u+.9,v,{losa:M});} cornisa(F,-.1,L+.1,H-.2,M,.6,.5); F.caja(0,L,H+.2,H+1,-.3,.05,M,true); {const G=new Marco(m,F.P(0,0,.1)[0],F.P(0,0,.1)[2],F.ux,F.uz);for(const u of [.5,4,7.5])escaparate(G,u,u+2.9,3.2,{marco:'#40352e'});} R.texto(F,3.6,7.3,3.25,3.75,.14,'MODES MERCADAL','#fff3da','#40352e'); }

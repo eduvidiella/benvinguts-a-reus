@@ -1,6 +1,6 @@
 // Coches de calle: carroceria curva levantada por secciones, con las proporciones y medidas reales de lo que mas se vende (largo, ancho, alto, batalla y voladizos). Sin marcas ni logotipos.
-import {color,Marco} from './kit.js';
-const osc=(k,f)=>k.map(v=>Math.min(1,v*f)),NE=color('#1b1c20'),PL=color('#303237'),GL=color('#141a20'),GL2=color('#53636f'),LU=color('#ffffff'),LU2=color('#b9c6cf'),RO=color('#e0262c'),RO2=color('#7a1218'),CR=color('#c6cacd'),AM=color('#d9822b');
+import {color,Marco,Malla} from './kit.js';
+const osc=(k,f)=>k.map(v=>Math.min(1,v*f)),NE=color('#1b1c20'),PL=color('#303237'),GL=color('#141a20'),GL2=color('#53636f'),LU=color('#ffffff'),LU2=color('#b9c6cf'),RO=color('#e0262c'),RO2=color('#7a1218'),CR=color('#c6cacd'),AM=color('#d9822b'),V9=Object.assign([0,0,0],{m:9});
 // L largo, W ancho, H alto, fo voladizo delantero, wb batalla, r rueda; yn canto del capo, yh base del parabrisas, A/B parabrisas abajo y arriba, R final del techo, G base de la luneta, yG su alto, be cintura, wt medio ancho del techo
 // fa faros, dr luz de dia, pi pilotos: [s0,s1,abajo0,abajo1,arriba0,arriba1]; s<=1 va por el frente y lo que pasa de 1 dobla por el costado
 const BL='#f2f3f2',GR='#8c9196',GO='#4b4f55',NG='#1f2125',AZ='#234a80',RJ='#a81f27',PT='#b9bdc0';
@@ -32,11 +32,14 @@ const forma=M=>{ if(M.F)return M.F; const {L,W,A,B,R,G,yn,yh,yG,be,H,fo,wb,r}=M,
 const ORD=[2,10,0,11,9,8,5,12,1,3,2,0,11,6,9,4,10,8,2,12,0,1,5,3,11,9,2,8,10,0],cual=(x,z)=>ORD[Math.floor(Math.abs(Math.sin(x*12.9+z*4.1)*9973))%ORD.length];
 export const largoCoche=(x,z,mod)=>MOD[mod??cual(x,z)].L/2+.05;
 export const TIPOS=MOD.length;
-export function coche(m,x,z,g,hex,y,mod){ const M=MOD[mod??cual(x,z)],F=forma(M),{L,W,H,A,B,R,G,yn,yh,yG,be}=M; hex=M.cl[Math.floor(Math.abs(Math.cos(x*7.1+z*3.3+hex.charCodeAt(3))*991))%M.cl.length];
+// un molde por modelo; la pintura se reconoce haciendolo dos veces con tonos distintos y se tine al estamparlo
+const MOLDES=[];
+export function coche(m,x,z,g,hex,y,mod){ const c=mod??cual(x,z),M=MOD[c]; hex=M.cl[Math.floor(Math.abs(Math.cos(x*7.1+z*3.3+hex.charCodeAt(3))*991))%M.cl.length]; if(!m.estampa)return carroceria(m,x,z,g,hex,y,M); let Q=MOLDES[c]; if(!Q){ const [a,b]=['#c0c0c0','#606060'].map(h=>{ const q=Malla.crece(12000); carroceria(q,0,0,0,h,0,M); return q.molde(); }),w=color('#c0c0c0')[0]; Q=MOLDES[c]=a; Q.f=new Float32Array(a.V).fill(-1); for(let v=0;v<a.V;v++)if(a.c[v*4]!==b.c[v*4])Q.f[v]=a.c[v*4]/w; } m.estampa(Q,x,y||0,z,g,1,color(hex)); }
+function carroceria(m,x,z,g,hex,y,M){ const F=forma(M),{L,W,H,A,B,R,G,yn,yh,yG,be}=M;
   const k=color(hex),kb=osc(k,.62),kc=osc(k,.92),kt=osc(k,1.1),s=Math.sin(g),c=Math.cos(g),h=W/2;
   // p=[lateral, alto, z desde el morro]
-  const V=(p,n,q)=>{ const b=L/2-p[2]; m.p[q]=x+s*b+c*p[0];m.p[q+1]=y+p[1];m.p[q+2]=z+c*b-s*p[0]; m.n[q]=-s*n[2]+c*n[0];m.n[q+1]=n[1];m.n[q+2]=-c*n[2]-s*n[0]; };
-  const O=[0,0,0],cua=(P,N,C)=>{ const u=[0,1,2].map(i=>P[2][i]-P[0][i]),v=[0,1,2].map(i=>P[3][i]-P[1][i]),e=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],n=N[0]; let o=[0,1,2,3]; if(-(e[0]*n[0]+e[1]*n[1]+e[2]*n[2])<0)o=[3,2,1,0]; const v0=m.nv(); m.quad(O,O,O,O,NE); for(let i=0;i<4;i++){ const q=(v0+i)*3,j=o[i]; V(P[j],N[j]||n,q); m.c[q]=C[j][0];m.c[q+1]=C[j][1];m.c[q+2]=C[j][2]; } },esp=p=>[-p[0],p[1],p[2]];
+  const V=(p,n,q)=>{ const b=L/2-p[2]; m.p[q]=x+s*b+c*p[0];m.p[q+1]=y+p[1];m.p[q+2]=z+c*b-s*p[0]; m.nor(q/3,-s*n[2]+c*n[0],n[1],-c*n[2]-s*n[0]); };
+  const O=[0,0,0],cua=(P,N,C)=>{ const u=[0,1,2].map(i=>P[2][i]-P[0][i]),v=[0,1,2].map(i=>P[3][i]-P[1][i]),e=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],n=N[0]; let o=[0,1,2,3]; if(-(e[0]*n[0]+e[1]*n[1]+e[2]*n[2])<0)o=[3,2,1,0]; const v0=m.nv(); m.quad(O,O,O,O,C.some(c=>c===GL||c===GL2)?V9:NE); for(let i=0;i<4;i++){ const q=(v0+i)*3,j=o[i]; V(P[j],N[j]||n,q); m.tinta(v0+i,C[j][0],C[j][1],C[j][2]); } },esp=p=>[-p[0],p[1],p[2]];
   // malla curva: G[i][j] puntos del lado derecho; las normales salen de los vecinos
   const piel=(Q,col,salta)=>{ const I=Q.length,J=Q[0].length,N=Q.map((f,i)=>f.map((p,j)=>{ const a=Q[Math.max(0,i-1)][j],b=Q[Math.min(I-1,i+1)][j],d=f[Math.max(0,j-1)],e=f[Math.min(J-1,j+1)],u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[e[0]-d[0],e[1]-d[1],e[2]-d[2]]; let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]; const l=Math.hypot(...n)||1,q=n[0]*p[0]+n[1]*(p[1]-.5)+n[2]*(p[2]-Math.max(.9,Math.min(L-.9,p[2])))<0?-1:1; return n.map(t=>t/l*q); }));
     for(let i=1;i<I;i++)for(let j=1;j<J;j++){ if(salta&&salta(i,j))continue; const P=[Q[i-1][j-1],Q[i][j-1],Q[i][j],Q[i-1][j]],n=[N[i-1][j-1],N[i][j-1],N[i][j],N[i-1][j]],C=[col(i-1,j-1,j),col(i,j-1,j),col(i,j,j),col(i-1,j,j)]; cua(P,n,C); cua(P.map(esp),n.map(esp),C); } };

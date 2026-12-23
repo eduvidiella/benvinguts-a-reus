@@ -9,7 +9,7 @@ export const cajas=[]; // {x,z,hx,hz,g,h}
 export const circulos=[]; // {x,z,r,h}
 export const sillas=[]; // sitios para sentar vecinos
 export function amuebla(){
-  semilla(42); const m=Malla.crece(60000),luz=new Malla();
+  semilla(42); const m=Malla.crece(300000),luz=new Malla();
   const farola=(x,z)=>{ m.prisma(x,z,.75,.7,0,.35,8,'#5b5a5c'); m.prisma(x,z,.55,.5,.35,1.35,8,'#4a494c'); m.prisma(x,z,.62,.62,1.35,1.5,8,'#5b5a5c'); m.prisma(x,z,.3,.13,1.5,2.4,8,NEGRO); m.prisma(x,z,.11,.09,2.4,4.6,6,NEGRO); m.prisma(x,z,.24,.24,3,3.15,6,NEGRO); m.prisma(x,z,.22,.22,4.1,4.25,6,NEGRO);
     const fl=(a,b,c)=>{ luz.prisma(a,b,.14,.26,c,c+.5,6,'#ffe3a6'); m.prisma(a,b,.3,.12,c+.5,c+.72,6,NEGRO); m.prisma(a,b,.05,0,c+.7,c+.95,4,NEGRO); m.prisma(a,b,.08,.15,c-.12,c,6,NEGRO); };
     for(let i=0;i<5;i++){ const a=i/5*6.283+.3,c=Math.cos(a),s=Math.sin(a); m.caja(x+c*.5,4.05,z+s*.5,1,.07,.07,NEGRO,-a); m.caja(x+c*.3,3.75,z+s*.3,.6,.05,.05,NEGRO,-a); m.caja(x+c*.6,3.75,z+s*.6,.05,.33,.05,NEGRO,-a); m.caja(x+c*.98,4.05,z+s*.98,.07,.35,.07,NEGRO,-a); fl(x+c*.98,z+s*.98,4.4); } fl(x,z,5); circulos.push({x,z,r:.75,h:1.5}); };
@@ -39,7 +39,6 @@ export function amuebla(){
   // lado sureste
   terraza([24.8,11.8],[19.3,17],1.3,3,1,'#8c3a34',{somb:2}); terraza([6.2,29.4],[2.4,33],1.4,2,2,'#8c3a34',{somb:1}); terraza([39,-1.6],[30,6.8],1.4,4,2,'#4f5963',{somb:3});
   // contenedores y buzon
-  [[12,20.3],[13.9,18.6],[15.6,16.9]].forEach(([x,z],i)=>{ x-=.8;z-=.8; const g=.76; m.caja(x,.1,z,1.25,1,1,['#d6b23c','#4a7fa8','#5d8a55'][i],g); m.caja(x,1.1,z,1.33,.14,1.08,'#4c4f52',g); cajas.push({x,z,hx:.66,hz:.54,g,h:1.24}); });
   { const x=33.7,z=-11.4; m.prisma(x,z,.3,.3,.1,1.25,9,'#e8bf2f'); m.prisma(x,z,.33,.1,1.25,1.5,9,'#e8bf2f'); m.caja(x-.25,1,z+.05,.1,.06,.3,NEGRO,-.8); circulos.push({x,z,r:.34,h:1.5}); }
   // quiosco de flores no: solo un caballete de menu
   for(const [x,z,g] of [[-21.4,12.6,2.2],[8.2,24.4,-2.4]]){ m.caja(x,0,z,.55,.95,.08,'#6b4a34',g); m.caja(x+Math.sin(g)*.05,.12,z+Math.cos(g)*.05,.45,.75,.02,'#2f3f38',g); circulos.push({x,z,r:.32,h:.95}); }
