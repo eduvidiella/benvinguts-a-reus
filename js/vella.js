@@ -44,3 +44,6 @@ export function bugaderes(X,{cajas,circulos}){ const {m,d}=X,x=-107.4,z=75,g=Mat
   dona(.42,-.05,.83,1.02,g+1.57,1); dona(1.12,.08,.83,.96,g+1.9,2); dona(-1.35,.1,.75,.88,g+1.2,0);
   for(const [a,b,h] of [[-.45,-.45,1.25],[-.35,.4,.95],[1.85,-.35,.9]]){ const p=q(a,b); d.prisma(p[0],p[1],.05,.02,.36,h,6,'#e4f4f4'); d.bola(p[0],h,p[1],.075,'#f4fcfc',5,4); d.prisma(p[0],p[1],.2,.08,.37,.42,8,'#d4ecec'); }
   cajas.push({x,z,hx:2.35,hz:1.1,g,h:.6}); void circulos; }
+
+// Columna de la creu, a la placa de la Sang: graons, gran copa de pedra i fust prim
+export function sang(X,{circulos}){ const {m}=X,x=265.8,z=-88.8,P=acabado('#cfc6b4',2),Q='#b8ae9a'; m.prisma(x,z,2.9,2.9,0,.2,8,P); m.prisma(x,z,2.4,2.4,.2,.4,8,Q); m.prisma(x,z,1.9,1.9,.4,.6,8,P); m.prisma(x,z,1.15,.95,.6,1.15,8,Q); m.prisma(x,z,.95,1.3,1.15,1.65,8,P); m.prisma(x,z,1.3,1.3,1.65,1.85,8,Q); m.prisma(x,z,1.25,.62,1.85,2.15,8,P); m.prisma(x,z,.62,.72,2.15,2.75,8,Q); for(let i=0;i<8;i++){ const a=i*.785+.39; m.bola(x+Math.cos(a)*.66,2.5,z+Math.sin(a)*.66,.17,P,5,4); } m.prisma(x,z,.72,.4,2.75,3.1,8,P); m.prisma(x,z,.27,.21,3.1,8.4,8,P); m.prisma(x,z,.22,.42,8.4,8.75,8,Q); m.prisma(x,z,.42,.42,8.75,8.88,8,P); m.caja(x,8.88,z,.13,1.15,.13,P,-.76); m.caja(x,9.42,z,.72,.14,.13,P,-.76); circulos.push({x,z,r:1.95,h:2}); }
