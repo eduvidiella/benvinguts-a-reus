@@ -1,0 +1,52 @@
+BENVINGUTS A REUS (abans, Reus Simulator)
+Juego personal ambientado en la Placa del Mercadal de Reus, sus calles, la placa de Prim, la placa de la Llibertat,
+el Mercat Central, el parc de Sant Jordi, les Peixateries Velles, el Pallol, la estacion,
+l'avinguda del Doctor Vilaseca y la placa del Nen de les Oques.
+
+MAPA
+© OpenStreetMap contributors. Datos con licencia ODbL 1.0
+https://www.openstreetmap.org/copyright
+De ahi salen la planta de los edificios, las plantas de cada casa, las calles, el nombre, tipo y
+sitio de los comercios, los arboles, las farolas, los bancos y el buzon.
+Los datos y los programas que los convierten estan en datos\ y herramientas\.
+
+PARCELAS Y ALTURAS
+Direccion General del Catastro (Sede Electronica del Catastro): parcelas, numero de plantas y fotos de fachada
+consultadas como referencia. Los datos se han transformado; ninguna foto se usa en el juego.
+
+FOTOS DE REFERENCIA (Wikimedia Commons)
+El juego no usa ninguna foto como textura. Solo aparecen en la carpeta comparativa\:
+- "Reus Plaça del Mercadal (46055158955).jpg", Jorge Franganillo, CC BY 2.0
+- "Reus (54129582983).jpg", Jorge Franganillo, CC BY 2.0
+- "CalNavasTorre.jpg", Magenri, CC BY 4.0
+- "Plaça del Mercadal (Reus)P1060226.JPG" y "P1060228.JPG", Deosringas, CC BY-SA 3.0
+- "Carrer de Monterols de Reus11.jpg", "Carrer de Jesús 7.jpg", "Església priorall de Sant Pere e Reus03.jpg"
+  y "Carrer de la presó de REus.jpg", Pitxiquin, CC BY-SA 4.0
+- "Reus casa Laguna IPA-9536 1453 resize.jpg", Amadalvarez, CC BY-SA 3.0
+Miradas como referencia para la ampliacion (no aparecen en el juego ni en la comparativa), en Wikimedia Commons:
+- Teatre Fortuny y placa de Prim: Santi Goma, Deosringas y Zarateman (CC BY-SA 3.0), Pitxiquin (CC BY-SA 4.0)
+- Carrer de Llovera: Magenri (CC0), Pitxiquin y otros (CC BY-SA 4.0)
+- Placa de la Llibertat: Zarateman (CC0), Magenri (CC BY 4.0) y otros (CC BY-SA 4.0)
+- Mercat Central: Santi Goma (CC BY-SA 3.0), Pitxiquin y otros (CC BY-SA 4.0)
+- Parc de Sant Jordi: Santi Goma (CC BY-SA 3.0)
+- Casco antiguo, ravales, Pallol y estacion: Pitxiquin, Lucie2beaugency, Aktron, Magenri, Zarateman y Jordi Gili (CC BY-SA 4.0 / CC BY 4.0 / CC0),
+  Jorge Franganillo (CC BY 2.0), Enfo, Deosringas, Santi Goma, Irina O. Klubkova y jordi domenech (CC BY-SA 3.0), Francesc Borrell (dominio publico)
+Google Maps, Street View y Google Imagenes se han mirado solo como consulta visual.
+Video "REUS 4K City Walk" de Luciano Walks (youtube.com/watch?v=iw_uDoV8Dkc): mirado solo como consulta visual.
+Esculturas, Teatre Bartrina y Palau Bofarull: miradas en Google Imagenes (Pobles de Catalunya, Ajuntament de Reus), solo como consulta.
+
+Placa de les Oques, avinguda del Doctor Vilaseca, Casa Navas por dentro, Prim, Fortuny y Gaudi Centre: fotos de Wikimedia Commons, solo como consulta.
+La distribucion interior de la Casa Navas es imaginada. Firma de Antoni Gaudi (dominio publico): redibujada a partir de "Gaudi_Centre_Reus.jpg".
+Ortofoto PNOA del Instituto Geografico Nacional (CC BY 4.0, scne.es): consultada para situar el arbolado; no se usa en el juego.
+Terrazas e interiores del Teina y del Casal Despertaferro: fotos vistas en buscadores (xarxanet.org, mesvilaweb.cat, mapilife.com), solo como consulta.
+La distribucion del Teina y parte de la del Despertaferro son aproximadas.
+Comercios de la avinguda del Doctor Vilaseca: OpenStreetMap, Google Maps y Street View (febrero de 2026), solo como consulta visual.
+Mercat Central por dentro: fotos vistas en buscadores (reus.cat, reusdigital.cat, laguiadereus.com), solo como consulta. No hay plano publico:
+el orden, el tamano y parte de los nombres de las paradas son aproximados.
+Coches: formas y medidas propias, con las proporciones de los modelos mas vendidos en Espana; sin logotipos.
+
+PROGRAMA
+three.js r180, licencia MIT (lib\LICENSE).
+Modelos, personajes, textos y sonidos: originales, generados por el propio codigo.
+La gente es inventada. Los comercios se nombran solo para reconocer la calle: no hay relacion con ellos,
+no se usa ningun logotipo y sus escaparates son una interpretacion.

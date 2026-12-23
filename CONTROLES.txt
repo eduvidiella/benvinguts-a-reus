@@ -1,0 +1,13 @@
+WASD o flechas   correr
+Doble toque     mantener la segunda vez para correr mucho mas
+Mayusculas       andar despacio (mantener)
+Espacio          saltar
+Arrastrar raton  mirar (tambien Q y R)
+Rueda            acercar o alejar
+M                sonido si / no
+F                ver los fps
+
+Movil: pulgar izquierdo para moverse (cuanto mas lejos, mas rapido),
+       (doble toque y arrastrar: correr mucho mas),
+       derecho para mirar, toque corto a la derecha para saltar.
+Mando: palancas para moverse y mirar, A saltar, RB andar despacio.

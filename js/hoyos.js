@@ -1,0 +1,11 @@
+// Huecos por debajo del suelo: el nivel inferior del Pallol y las vias de la estacion. [centro, direccion, medio largo, medio ancho]
+export const PALLOL={c:[184.7,-72],u:[.711,-.703]};
+export const EST={A:[-752,-584],u:[.7316,-.6817],L:60}; // linea del anden pegada al edificio; hacia las vias, n negativo
+const eP=(u,n)=>[EST.A[0]+EST.u[0]*u-EST.u[1]*n,EST.A[1]+EST.u[1]*u+EST.u[0]*n];
+export const ptoEst=eP;
+export const VIA={u0:-120,u1:180,n0:-9.2,n1:-46};
+export const HOYOS=[...[-11,11].map(d=>({c:[PALLOL.c[0]+PALLOL.u[0]*d,PALLOL.c[1]+PALLOL.u[1]*d],u:PALLOL.u,hx:8,hz:3})),{c:eP((VIA.u0+VIA.u1)/2,(VIA.n0+VIA.n1)/2),u:EST.u,hx:(VIA.u1-VIA.u0)/2,hz:(VIA.n0-VIA.n1)/2}];
+export const enHoyo=(x,z,m=0)=>HOYOS.some(h=>{const dx=x-h.c[0],dz=z-h.c[1];return Math.abs(dx*h.u[0]+dz*h.u[1])<h.hx+m&&Math.abs(-dx*h.u[1]+dz*h.u[0])<h.hz+m;});
+const f=v=>v.toFixed(4);
+// trozo de shader: quita el suelo dentro de los huecos
+export const RECORTE=v=>HOYOS.map(h=>`{vec2 e=${v}-vec2(${f(h.c[0])},${f(h.c[1])});if(abs(dot(e,vec2(${f(h.u[0])},${f(h.u[1])})))<${f(h.hx)}&&abs(dot(e,vec2(${f(-h.u[1])},${f(h.u[0])})))<${f(h.hz)})discard;}`).join('\n');
