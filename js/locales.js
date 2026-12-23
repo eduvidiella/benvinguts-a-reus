@@ -8,7 +8,7 @@ const PI=Math.PI;
 export const CASAL=[2200,2000],TEINA=[2300,2000];
 export const lienzo=(w,h,f)=>{ const c=document.createElement('canvas'); c.width=w;c.height=h; f(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; t.anisotropy=8; return t; };
 const mez=(a,b,t)=>Object.assign(a.map((v,i)=>v+(b[i]-v)*t),{m:a.m});
-export function sala([CX,CZ],[x0,x1,z0,z1],H,puerta,esc,mundo){ const m=new Malla(),luz=new Malla(),G=new T.Group(),solidos=[],circulos=[],cajas=[],gente=[],X=x=>x+CX,Z=z=>z+CZ;
+export function sala([CX,CZ],[x0,x1,z0,z1],H,puerta,esc,mundo){ const m=Malla.crece(60000),luz=new Malla(),G=new T.Group(),solidos=[],circulos=[],cajas=[],gente=[],X=x=>x+CX,Z=z=>z+CZ;
   const muro=(a,b,c,d,y0=0,y1=12)=>solidos.push({p:[[X(a),Z(c)],[X(b),Z(c)],[X(b),Z(d)],[X(a),Z(d)]],y0,y1});
   muro(x0-.4,x0,z0-.4,z1+1.4); muro(x1,x1+.4,z0-.4,z1+1.4); muro(x0-.4,x1+.4,z0-.4,z0); muro(x0-.4,puerta[0],z1,z1+1.4); muro(puerta[1],x1+.4,z1,z1+1.4); muro(x0-.4,x1+.4,z1+1.1,z1+1.5); muro(x0-.4,x1+.4,z0-.4,z1+1.5,H,12);
   const s={m,luz,G,X,Z,solidos,circulos,cajas,gente,muro, N:new Marco(m,X(x0),Z(z0),1,0),S:new Marco(m,X(x1),Z(z1),-1,0),E:new Marco(m,X(x1),Z(z0),0,1),O:new Marco(m,X(x0),Z(z1),0,-1),
