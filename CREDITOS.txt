@@ -56,3 +56,5 @@ three.js r180, licencia MIT (lib\LICENSE).
 Modelos, personajes, textos y sonidos: originales, generados por el propio codigo.
 La gente es inventada. Los comercios se nombran solo para reconocer la calle: no hay relacion con ellos,
 no se usa ningun logotipo y sus escaparates son una interpretacion.
+
+Tipografia Outfit: The Outfit Project Authors, SIL Open Font License 1.1 (servida per Google Fonts). Logo de la rosa de Reus: imatge facilitada per l'autor del joc.
