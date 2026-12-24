@@ -107,7 +107,7 @@ export function calles(H){
       lista.push({e,a,b,L,H,F,t:[],pl,cap:Math.floor(L/3.1),usado:usados.has(e.id)}); } }
   // ---- cada comercio a la fachada mas cercana con sitio
   const pd=(q,f)=>{ const dx=q[0]-f.a[0],dz=q[1]-f.a[1],u=dx*f.F.ux+dz*f.F.uz,k=Math.max(0,Math.min(f.L,u)); return [Math.hypot(dx-f.F.ux*k,dz-f.F.uz*k),k]; };
-  let puestas=0; for(const s of COMERCIOS){ if(genero(s.t)==='nada'||['Galatea','Natura','La Presó'].includes(s.n)||dentro(...s.p,PLAZA))continue; const c=lista.map(f=>[...pd(s.p,f),f]).filter(q=>q[0]<13&&q[2].t.length<q[2].cap).sort((a,b)=>a[0]-b[0])[0]; if(c&&!c[2].t.some(o=>o.s.n===s.n)){ c[2].t.push({s,u:c[1]}); puestas++; } }
+  let puestas=0; for(const s of COMERCIOS){ if(genero(s.t)==='nada'||['Galatea','Natura','La Presó','Exalta'].includes(s.n)||dentro(...s.p,PLAZA))continue; const c=lista.map(f=>[...pd(s.p,f),f]).filter(q=>q[0]<13&&q[2].t.length<q[2].cap).sort((a,b)=>a[0]-b[0])[0]; if(c&&!c[2].t.some(o=>o.s.n===s.n)){ c[2].t.push({s,u:c[1]}); puestas++; } }
   // ---- fachadas
   const lej=(F,u,v,w,h,c)=>F.plano(u-w/2,u+w/2,v,v+h,.012,c,'#6f7f8a');
   const tramo=(f,tr,q)=>{ const lib=f.usado||f.e.alto,np=tr.length; {
