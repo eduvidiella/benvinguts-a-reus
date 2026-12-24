@@ -34,7 +34,7 @@ const sendas=[]; for(const s of SENDAS){ if(s.k==='cebra'||s.k==='escalera'||s.p
 const seg=(x,z,a,b)=>{ const dx=b[0]-a[0],dz=b[1]-a[1],k=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1))); return Math.hypot(x-a[0]-dx*k,z-a[1]-dz*k); };
 const borde=(x,z,q)=>{ let m=1e9,r=false; const p=q.p; for(let i=0,j=p.length-1;i<p.length;j=i++){ const a=p[i],b=p[j],d=seg(x,z,a,b); if(d<m)m=d; if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])r=!r; } return r?-m:m; };
 const VACIO={s:[],p:[],w:[]},cerca=(x,z)=>rej.get(clave(x,z))||VACIO;
-const fCalzada=(x,z,l)=>{ let m=9; for(const s of l)if(s.c.c){ const d=seg(x,z,s.a,s.b)-s.c.c; if(d<m)m=d; } return Math.max(m,30-Math.hypot(x+290,z+292)); }; // al voltant del Condesito, plataforma unica: sense calcada
+const fCalzada=(x,z,l)=>{ let m=9; for(const s of l)if(s.c.c){ const d=seg(x,z,s.a,s.b)-s.c.c; if(d<m)m=d; } return m; };
 const franja=(x,z,s)=>{ const dx=x-s.a[0],dz=z-s.a[1],t=dx*s.ux+dz*s.uz,n=-dx*s.uz+dz*s.ux; return Math.max(n-s.wd,-n-s.wi,-t-1.2,t-s.L-1.2); };
 export const enCalzada=(x,z)=>fCalzada(x,z,cerca(x,z).s);
 // altura del terreno: calzada hundida y puente del estanque arqueado
