@@ -4,6 +4,7 @@ import {interior} from './interiores.js';
 import {sombra,sombraLado,mallaSombras,acabado,Malla,Marco,Rotulos,area,dentro,azar,semilla,elige} from './kit.js';
 import {EDIFICIOS,PLAZA} from './datos_osm.js';
 import {calles} from './calles.js';
+import {coder} from './coder.js';
 const E=id=>EDIFICIOS.find(e=>e.id===id);
 const TEJA='#b96f4c',HIERRO='#2f2d33',VIDRIO='#46586a',VIDRIO2='#6f8796',MADERA='#7a4a30',VERDE='#3f7a55';
 export const solidos=[]; // {p:poligono,y0,y1}  para camara y paredes
@@ -93,15 +94,15 @@ export function construye(){
     F.caja(0,L,15.66,16.5,-.4,.12,V); F.caja(0,L,16.5,16.65,-.45,.2,W); for(const [a,b,h] of [[0,.9,17.4],[L-.9,L,17.4],[3,L-3,17.6],[3.5,L-3.5,18.4]]){ F.caja(a,b,15.7,h,-.4,.16,W); } F.arco(L/2,18.2,0,1.62,-.4,.16,W,0,Math.PI,10); F.arco(L/2,17.7,.62,.85,0,.3,'#fffaf0'); F.arco(L/2,17.7,0,.62,0,.22,V); F.caja(1.2,2.6,16.6,17,-.3,.18,W); F.caja(L-2.6,L-1.2,16.6,17,-.3,.18,W); }
 
   // ===================== CASA CODER (ocre con despiece) + EDIFICI taronja
-  { const e=E(1223492672),A=[23.9,-19.1],B=[30.8,-10.8],C2=[35.4,-14],O='#dcc692',O2='#c6ab76',F=frente(e.id,A,B),H=15.6; cuerpo(e.p,H,O,{techo:'#b9795a'}); const L=F.L,md=5.3;
+  { const e=E(1223492672),A=[23.9,-19.1],B=[30.8,-10.8],C2=[35.4,-14.02],BL=[31.16,-10.73],O='#c6b087',O2='#dfd0a8',F=frente(e.id,A,B),H=15.6; cuerpo(e.p,H,O,{techo:'#b9795a'}); const L=F.L,md=5.3;
     const sill=(F,L,a=3.6)=>{ for(let v=a;v<H-.3;v+=.62){ const d=Math.round(v/.62)%2; F.caja(0,L,v,v+.05,0,.025,O2); for(let u=.35+d*.45;u<L;u+=.9)F.caja(u,u+.045,v,v+.62,0,.02,O2);} cornisa(F,0,L,H-.1,'#e6cf99',.4,.36); F.caja(0,L,H+.26,H+1.1,-.35,.05,'#e3cb92',true); };
-    sill(F,L); F.caja(md-.05,md+.05,3.6,H,0,.1,'#8a7350'); F.caja(0,L,3.35,3.6,0,.2,'#e6cf99');
+    sill(F,L); F.caja(md-.05,md+.05,3.6,H,0,.1,'#8a7350'); F.caja(0,md,3.35,3.6,0,.2,'#e6cf99');
     for(const [v,h,b] of [[3.7,2.4,1],[6.5,2.5,2],[9.8,2.2,0],[12.6,1.7,3]]) for(const u of [1.45,3.75]){ ventana(F,u,v,1.15,h,{marco:'#e8d5a6',persiana:VERDE,baja:v<9?.98:.5}); if(b===0)balcon(F,u-.95,u+.95,v); if(b===3)F.caja(u-.6,u+.6,v+.8,v+.86,.05,.12,HIERRO,true); if(b===2&&u<2)balcon(F,.15,md-.25,v); if(b===1)balcon(F,u-1,u+1,v); }
     const c=(md+L)/2; for(const [v,h] of [[4.35,2.7],[8,2.4],[11.2,2.3]]){ ventana(F,c,v,1.25,h,{marco:'#e8d5a6',persiana:VERDE,baja:v<5?.98:.5}); for(const d of [-1.85,1.85])ventana(F,c+d,v+.7,.65,1.35,{marco:'#e8d5a6',hoja:'#5a4334'}); balcon(F,v<5?md+.15:c-1.3,v<5?L:c+1.3,v,{fondo:.8}); }
     for(const d of [-1.85,0,1.85])ventana(F,c+d,14.4,d?.7:1.3,.75,{marco:'#e8d5a6',hoja:'#5a4334',g:.08});
-    F.caja(md+.2,L-.1,0,3.35,0,.14,'#cdbb8f'); R.texto(F,md+.9,L-.8,3.02,3.36,.24,'LA CASA DELS MENJARS','#e8c766','#1f1a17'); F.caja(md+.5,L-.4,2.5,2.98,.1,.2,'#1f1a17'); R.texto(F,md+1.2,L-1.1,2.52,2.96,.22,'CASA CODER','#e8c766','#1f1a17'); escaparate(F,md+.8,L-.7,2.4,{marco:'#3b2a20',luz:'#f0b765'});
+    coder(F,{R,interior,u0:md+.12,u1:L-.02});
     escaparate(F,.5,md-.4,3,{marco:'#5a3b26',luz:'#f3bf70'}); toldo(F,.3,md-.3,3.1,'#efe9dc',1.7); R.texto(F,1.6,3.8,2.38,2.6,1.72,'· D ·','#b5342e','#efe9dc','bold 60px Arial');
-    const S=Marco.entre(m,B,C2); frentes.push([B,C2]); sill(S,S.L); for(const v of [4.35,8,11.2])for(const u of [1.7,4.1]){ if(u<2){ventana(S,u,v,1.2,2.4,{marco:'#e8d5a6',persiana:VERDE,baja:.4});balcon(S,u-.95,u+.95,v,{fondo:.55});}else ventana(S,u,v+.7,.7,1.4,{marco:'#e8d5a6'}); } escaparate(S,.6,3,2.8,{marco:'#1f3a34'});
+    const S=Marco.entre(m,BL,C2); frentes.push([BL,C2]); sill(S,S.L); for(const v of [4.35,8,11.2])for(const u of [1.7,4.1]){ if(u<2){ventana(S,u,v,1.2,2.4,{marco:'#e8d5a6',persiana:VERDE,baja:.4});balcon(S,u-.95,u+.95,v,{fondo:.55});}else ventana(S,u,v+.7,.7,1.4,{marco:'#e8d5a6'}); } for(const [a,b] of [[0,.6],[3,S.L]]){ S.caja(a,b,0,3.3,0,.1,'#e2d3b4'); S.caja(a,b,0,.72,0,.16,'#bda983'); S.caja(a,b,.72,.8,0,.2,'#cfbd98'); } S.caja(.6,3,2.8,3.3,0,.1,'#e2d3b4'); S.caja(0,S.L,3.3,3.5,0,.34,'#e2d3b4'); escaparate(S,.6,3,2.8,{marco:'#47232a'}); toldo(S,.5,3.1,2.95,'#7d6a58',.9); S.caja(3.7,4.75,0,2.5,0,.15,'#cfbd98'); S.plano(3.82,4.63,.05,2.38,.16,'#6f7377','#8a8e92');
     // edificio naranja
     const e2=E(1223492674),A2=[35.4,-14],B2=[39.3,-9.9],Q=frente(e2.id,A2,B2),H2=15.8,N='#c08560'; cuerpo(e2.p,H2,N,{techo:'#a9674a'}); for(const [v] of [[4.2],[7.3],[10.2],[13]])for(const u of [1.55,4.05]){ ventana(Q,u,v,1.1,v>12?1.9:2.3,{marco:'#e2b27e',persiana:v>9?'#8a8f8c':VERDE,baja:.4}); if(u<2&&v<16)balcon(Q,.3,Q.L-.3,v,{fondo:.6,losa:'#d9a473'}); } cornisa(Q,-.1,Q.L+.1,H2-.2,'#e2b27e',.5); Q.caja(.2,Q.L-.2,2.75,3.4,0,.2,'#4d4a78'); R.texto(Q,.5,Q.L-.5,2.8,3.35,.22,'La Caseta','#ffffff','#4d4a78','bold 60px Arial'); escaparate(Q,.4,Q.L-.4,2.7,{marco:'#6f6a90'}); }
 

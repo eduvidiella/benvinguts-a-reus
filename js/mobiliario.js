@@ -1,4 +1,5 @@
 // Farolas, bancos, terrazas, jardineras y cierres de calle. Posiciones de farolas, bancos, contenedores y buzon: OpenStreetMap.
+import {terrassa} from './coder.js';
 import {RECORTE} from './hoyos.js';
 import {Malla,Marco,azar,semilla} from './kit.js';
 import * as T from '../lib/three.module.js';
@@ -27,7 +28,7 @@ export function amuebla(){
   const grupo=(x,z,g,c,n=3)=>{ mesa(x,z); for(let i=0;i<n;i++){ const a=g+i*6.283/n; const X=x+Math.sin(a)*.72,Z=z+Math.cos(a)*.72; silla(X,Z,a+Math.PI,c); sillas.push({x:X,z:Z,g:a+Math.PI}); circulos.push({x:X,z:Z,r:.24,h:.45}); } };
   const sombrilla=(x,z,r=1.75,g=0,hex='#efe8d8',h=2.55)=>{ m.prisma(x,z,.3,.3,0,.08,6,NEGRO); m.prisma(x,z,.045,.045,.08,h+.5,5,'#d8d3c6'); m.prisma(x,z,r*1.41,.05,h,h+.72,4,hex,{giro:g+Math.PI/4,tapa:false}); m.prisma(x,z,r*1.41,r*1.41,h-.18,h,4,'#e2d9c5',{giro:g+Math.PI/4,tapa:false}); const k=.02; m.prisma(x,z,.05,r*1.4,h+.7-k,h-k,4,'#cfc4ad',{giro:g+Math.PI/4,tapa:false}); circulos.push({x,z,r:.14,h:9}); };
   const plegada=(x,z)=>{ m.prisma(x,z,.3,.3,0,.08,6,NEGRO); m.prisma(x,z,.05,.05,.08,1,5,NEGRO); m.prisma(x,z,.24,.17,.95,1.7,6,'#e9e0cd'); m.prisma(x,z,.17,.03,1.7,2.95,6,'#efe8d8'); circulos.push({x,z,r:.26,h:3}); };
-  const terraza=(a,b,d,cols,filas,c,o={})=>{ const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,g=Math.atan2(-uz,ux),P=(u,n)=>[a[0]+ux*u-uz*n,a[1]+uz*u+ux*n]; for(let i=0;i<cols;i++)for(let j=0;j<filas;j++){ const u=(i+.5)*L/cols,p=P(u,d+j*2); grupo(...p,g+(azar()-.5)*.8,c,3); } const s=o.somb||0; for(let i=0;i<s;i++){ const p=P((i+.5)*L/s,d+(filas-1)); (o.cerr?plegada:(x,z)=>sombrilla(x,z,Math.min(1.75,L/s/2-.12),g))(...p); } return P; };
+  const terraza=(a,b,d,cols,filas,c,o={})=>{ const L=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,g=Math.atan2(-uz,ux),P=(u,n)=>[a[0]+ux*u-uz*n,a[1]+uz*u+ux*n]; for(let i=0;i<cols;i++)for(let j=0;j<filas;j++){ if(i>=(o.fins||99)){ azar(); azar(); continue; } const u=(i+.5)*L/cols,p=P(u,d+j*2); grupo(...p,g+(azar()-.5)*.8,c,3); } const s=o.somb||0; for(let i=0;i<Math.min(s,o.fins||99);i++){ const p=P((i+.5)*L/s,d+(filas-1)); (o.cerr?plegada:(x,z)=>sombrilla(x,z,Math.min(1.75,L/s/2-.12),g))(...p); } return P; };
   // Casa Navas -> Gaudi Centre (lado suroeste)
   terraza([-22,16.5],[-28.2,10],1.5,3,2,'#8a4a3a',{somb:2}); terraza([-29.4,8.7],[-36.8,1],1.5,4,2,'#3f5f7a',{somb:3});
   // delante del Gaudi Centre
@@ -35,7 +36,7 @@ export function amuebla(){
   // Florida y Barbera
   terraza([-18.4,-20.1],[-13.6,-23.7],1.4,2,1,'#5b4438',{somb:1}); terraza([-12.8,-24.2],[-9.9,-26.4],1.4,1,1,'#8c3a34',{somb:1});
   // Pinyol y Coder con pantalla de cristal baja
-  { const P=terraza([18.6,-25.1],[29.6,-12.4],1.7,6,2,'#6b3f3a',{somb:6,cerr:true}); const L=16.8,F=new Marco(m,...P(0,4.6),(29.6-18.6)/16.8,(12.7)/16.8); for(let u=.2;u<15;u+=2.4){ if(Math.abs(u-7.4)<1)continue; F.caja(u,u+2.1,.05,.62,0,.06,'#4b4d52',true); F.caja(u,u+2.1,.62,1,0.01,.05,'#a9bcc0',true); const q=F.P(u+1.05,0,.03); cajas.push({x:q[0],z:q[2],hx:1.05,hz:.07,g:Math.atan2(-F.uz,F.ux),h:1}); } }
+  { const P=terraza([18.6,-25.1],[29.6,-12.4],1.7,6,2,'#6b3f3a',{somb:6,cerr:true,fins:5}); { const A=[23.9,-19.1],B=[30.8,-10.8],Q=Marco.entre(m,A,B); terrassa(m,Q,(5.42+Q.L-.02)/2,{circulos,sillas}); } const L=16.8,F=new Marco(m,...P(0,4.6),(29.6-18.6)/16.8,(12.7)/16.8); for(let u=.2;u<12;u+=2.4){ if(Math.abs(u-7.4)<1)continue; F.caja(u,u+2.1,.05,.62,0,.06,'#4b4d52',true); F.caja(u,u+2.1,.62,1,0.01,.05,'#a9bcc0',true); const q=F.P(u+1.05,0,.03); cajas.push({x:q[0],z:q[2],hx:1.05,hz:.07,g:Math.atan2(-F.uz,F.ux),h:1}); } }
   // lado sureste
   terraza([24.8,11.8],[19.3,17],1.3,3,1,'#8c3a34',{somb:2}); terraza([6.2,29.4],[2.4,33],1.4,2,2,'#8c3a34',{somb:1}); terraza([39,-1.6],[30,6.8],1.4,4,2,'#4f5963',{somb:3});
   // contenedores y buzon
