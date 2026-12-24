@@ -4,11 +4,12 @@ import {pieza} from './gente.js';
 import {HONDO,enCalzada} from './piso.js';
 import {enCasa} from './calles.js';
 import {resuelve} from './fisica.js';
+import {LLUMS,vermell} from './senyals.js';
 const el=l=>l[Math.floor(Math.random()*l.length)];
 // com de transitat es cada carrer i a quina velocitat s'hi va (m/s)
 const PES=n=>/Prat de la Riba|Santa Anna|Companys|Carrer (de )?Sant Joan|Cailà/.test(n)?3:/Sunyer|Rebull|Mata|Vilaseca|Oques|Robuster|Folguera|Jesus|Pallol|Sant Pere/.test(n)?2:1;
 const VEL=n=>/Vilaseca|Sunyer|Passeig de Mata/.test(n)?9:/Prat|Companys|Sant Joan|Cailà|Riudoms/.test(n)?7.6:/Raval|Prim|Amargura|Vapor|Llorenç/.test(n)?5.6:6.6;
-export const VIES=TRAMS.map(([a,b,n,P])=>{ const l=[0]; for(let i=1;i<P.length;i++)l.push(l[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); return {a,b,n,P,l,L:l[l.length-1],pes:PES(n),vel:VEL(n),seg:[],ant:[]}; });
+export const VIES=TRAMS.filter(t=>!/Cailà/.test(t[2])).map(([a,b,n,P])=>{ const l=[0]; for(let i=1;i<P.length;i++)l.push(l[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); return {a,b,n,P,l,L:l[l.length-1],pes:PES(n),vel:VEL(n),seg:[],ant:[]}; });
 for(const v of VIES)for(const w of VIES)if(v.b===w.a&&!(w.b===v.a&&VIES.some(o=>o.a===v.b&&o!==w))){ v.seg.push(w); w.ant.push(v); }
 const punt=(v,l)=>{ let i=1; while(i<v.l.length-1&&v.l[i]<l)i++; const t=(l-v.l[i-1])/(v.l[i]-v.l[i-1]||1),a=v.P[i-1],b=v.P[i]; return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]; };
 const tria=l=>{ let s=0; for(const v of l)s+=v.pes; s*=Math.random(); for(const v of l)if((s-=v.pes)<=0)return v; return l[0]; };
@@ -29,7 +30,7 @@ export function transit(esc,{ciu,tactil}){
     for(const c of C){ const o=c.o; if(!c.v){ o.visible=false; if((c.t-=dt)<0&&(ini||nous<1)){ nous++; c.t=.5+Math.random(); neix(c,j,cam); } if(!c.v)continue; }
       const cd=Math.hypot(c.x-cam.x,c.z-cam.z); if(cd>200||c.l>=c.v.L&&!c.cua.length||c.atur>25&&!esVeu(cam,c.x,c.z)){ c.v=null; o.visible=false; c.t=Math.random()*1.5; continue; }
       // quin espai lliure hi ha al davant
-      let lliure=30; const abast=5+c.s*1.7; let per=null; const gp=gent.filter(p=>Math.abs(p.x-c.x)<abast+2&&Math.abs(p.z-c.z)<abast+2),cp=C.filter(b=>b!==c&&b.v&&Math.abs(b.x-c.x)<abast+5&&Math.abs(b.z-c.z)<abast+5&&!(b.per===c&&c.i<b.i)); if(gp.length||cp.length)for(let d=2.6;d<abast;d+=1.3){ const [x,z]=lloc(c,d); for(const p of gp)if(Math.hypot(p.x-x,p.z-z)<1.3&&(p!==j||p.y<1.2)&&d-3.1<lliure){ lliure=d-3.1; per=p; } for(const b of cp){ if(Math.abs(b.x-x)>5||Math.abs(b.z-z)>5)continue; for(const k of [-1.5,0,1.5])if(Math.hypot(b.x+b.dx*k-x,b.z+b.dz*k-z)<1.8&&d-3.6<lliure){ lliure=d-3.6; per=b; } } if(per)break; }
+      let lliure=30; const abast=5+c.s*1.7; let per=null; const gp=gent.filter(p=>Math.abs(p.x-c.x)<abast+2&&Math.abs(p.z-c.z)<abast+2),cp=C.filter(b=>b!==c&&b.v&&Math.abs(b.x-c.x)<abast+5&&Math.abs(b.z-c.z)<abast+5&&!(b.per===c&&c.i<b.i)); const lp=LLUMS.filter(b=>Math.abs(b.x-c.x)<abast+4&&Math.abs(b.z-c.z)<abast+4&&b.dx*c.dx+b.dz*c.dz>.5&&vermell(b)); if(gp.length||cp.length||lp.length)for(let d=2.6;d<abast;d+=1.3){ const [x,z]=lloc(c,d); for(const b of lp)if(Math.hypot(b.x-x,b.z-z)<1.5&&d-3<lliure){ lliure=d-3; per=b; } for(const p of gp)if(Math.hypot(p.x-x,p.z-z)<1.3&&(p!==j||p.y<1.2)&&d-3.1<lliure){ lliure=d-3.1; per=p; } for(const b of cp){ if(Math.abs(b.x-x)>5||Math.abs(b.z-z)>5)continue; for(const k of [-1.5,0,1.5])if(Math.hypot(b.x+b.dx*k-x,b.z+b.dz*k-z)<1.8&&d-3.6<lliure){ lliure=d-3.6; per=b; } } if(per)break; }
       c.per=per; const q=lloc(c,7),gx=q[0]-c.x,gz=q[1]-c.z,gl=Math.hypot(gx,gz)||1,rev=Math.max(0,1-(gx*c.dx+gz*c.dz)/gl); let vo=c.v.vel*(.88+c.i%5*.06)*Math.max(.42,1-rev*2.6); if(per)vo=Math.min(vo,lliure<.6?0:Math.sqrt(lliure*5)); c.s+=(vo-c.s)*(1-Math.exp(-dt*(vo<c.s?6:1.1))); if(c.s<.05&&!vo)c.s=0; c.atur=c.s<.3?c.atur+dt:0;
       c.l+=c.s*dt; while(c.l>c.v.L&&c.cua.length){ c.l-=c.v.L; c.ant=c.v; c.v=c.cua.shift(); omple(c); } posa(c); o.position.set(c.x,enCalzada(c.x,c.z)<0?-HONDO:0,c.z); o.rotation.y=Math.atan2(c.dx,c.dz); o.visible=cd<185; const om=cd<42; if(o.castShadow!==om)o.castShadow=om;
       const jx=j.x-c.x,jz=j.z-c.z,u=jx*c.dx+jz*c.dz,n=-jx*c.dz+jz*c.dx; if(Math.abs(u)<2.45&&Math.abs(n)<1.2&&j.y<1.2){ const a=2.45-Math.abs(u),b=1.2-Math.abs(n); if(a<b){ const e=a*(u<0?-1:1); j.x+=c.dx*e; j.z+=c.dz*e; } else { const e=b*(n<0?-1:1); j.x+=-c.dz*e; j.z+=c.dx*e; } resuelve(j); } }

@@ -108,11 +108,17 @@ export function area(p){ let a=0; for(let i=0;i<p.length;i++){const q=p[(i+1)%p.
 export function dentro(x,z,p){ let r=false; for(let i=0,j=p.length-1;i<p.length;j=i++){ if((p[i][1]>z)!==(p[j][1]>z)&&x<(p[j][0]-p[i][0])*(z-p[i][1])/(p[j][1]-p[i][1])+p[i][0])r=!r;} return r; }
 
 // Marco de fachada: u = hacia la derecha mirando la fachada, v = altura, n = hacia fuera
+// dues peces al mateix pla fan pampallugues, sobretot al mobil: la que es dibuixa despres s'avanca un centimetre
+let PLANS=new Map(); export const netejaPlans=()=>{ PLANS=new Map(); };
+function avanca(F,u0,u1,v0,v1,n,hex,apunta=true){ if(u1-u0<.03||v1-v0<.03)return n; const s0=F.x*F.ux+F.z*F.uz,d0=F.z*F.ux-F.x*F.uz,a0=s0+u0,a1=s0+u1,b0=F.y+v0,b1=F.y+v1,dir=Math.round(Math.atan2(F.uz,F.ux)*300)*1e7; const E=.009,A=(u1-u0)*(v1-v0);
+  for(let i=0;i<5;i++){ const d=d0+n,k=Math.round(d/E); let topa=0; for(let q=k-1;q<=k+1&&!topa;q++){ const L=PLANS.get(dir+q); if(!L)continue; for(const l of L)for(const r of l)if(r[5]!==hex&&Math.abs(r[4]-d)<E&&Math.min(a1,r[1])-Math.max(a0,r[0])>.02&&Math.min(b1,r[3])-Math.max(b0,r[2])>.02){ topa=A>3*(r[1]-r[0])*(r[3]-r[2])&&n>.03?-1:1; break; } } if(!topa)break; n+=.012*topa; }
+  if(apunta){ const d=d0+n,k=dir+Math.round(d/E); let L=PLANS.get(k); if(!L)PLANS.set(k,L=[[],[]]); const g=(a1-a0)*(b1-b0)>.4?0:1; L[g].push([a0,a1,b0,b1,d,hex]); if(L[g].length>(g?16:60))L[g].shift(); } return n; }
 export class Marco{
   constructor(m,x,z,ux,uz,y=0){ this.m=m;this.x=x;this.z=z;this.ux=ux;this.uz=uz;this.y=y; }
   static entre(m,a,b){ const L=Math.hypot(b[0]-a[0],b[1]-a[1]); const f=new Marco(m,a[0],a[1],(b[0]-a[0])/L,(b[1]-a[1])/L); f.L=L; return f; }
   P(u,v,n){ return [this.x+this.ux*u-this.uz*n,this.y+v,this.z+this.uz*u+this.ux*n]; }
-  caja(u0,u1,v0,v1,n0,n1,hex,tras=false,hexArriba){
+  avanca(...a){ return avanca(this,...a); }
+  caja(u0,u1,v0,v1,n0,n1,hex,tras=false,hexArriba){ n1=avanca(this,u0,u1,v0,v1,n1,hex);
     if(this.m.sombrea&&n0<.3&&n0>-.4&&n1-n0>.07&&n1<1.7&&u1-u0>.35&&this.y+v0>.7){ const w=Math.max(n0,0),h=Math.min(1.25,.16+(n1-w)*1.15); sombra(this,u0+.02,u1+Math.min(.12,(n1-w)*.3),v0-h,v0,w+.024,Math.min(.62,.26+(n1-w)*.6)); } const k=color(hex),P=(u,v,n)=>this.P(u,v,n),m=this.m,ko=Object.assign(k.map(v=>v*.93),{m:k.m});
     m.quad(P(u0,v0,n1),P(u1,v0,n1),P(u1,v1,n1),P(u0,v1,n1),k);
     m.quad(P(u1,v0,n1),P(u1,v0,n0),P(u1,v1,n0),P(u1,v1,n1),ko);
@@ -121,9 +127,9 @@ export class Marco{
     m.quad(P(u0,v0,n0),P(u1,v0,n0),P(u1,v0,n1),P(u0,v0,n1),ko);
     if(tras) m.quad(P(u1,v0,n0),P(u0,v0,n0),P(u0,v1,n0),P(u1,v1,n0),k);
   }
-  plano(u0,u1,v0,v1,n,hex,arr){ this.m.quad(this.P(u0,v0,n),this.P(u1,v0,n),this.P(u1,v1,n),this.P(u0,v1,n),color(hex),arr&&color(arr)); }
+  plano(u0,u1,v0,v1,n,hex,arr){ n=avanca(this,u0,u1,v0,v1,n,hex); this.m.quad(this.P(u0,v0,n),this.P(u1,v0,n),this.P(u1,v1,n),this.P(u0,v1,n),color(hex),arr&&color(arr)); }
   // anillo o disco en el plano de la fachada
-  arco(u,v,r0,r1,n0,n1,hex,a0=0,a1=Math.PI*2,k=14){ const c=color(hex),m=this.m,Q=(r,a,n)=>this.P(u+Math.cos(a)*r,v+Math.sin(a)*r,n);
+  arco(u,v,r0,r1,n0,n1,hex,a0=0,a1=Math.PI*2,k=14){ if(r1>.05)n1=avanca(this,u-r1,u+r1,v+Math.min(Math.sin(a0),Math.sin(a1))*r1,v+r1,n1,hex,false); const c=color(hex),m=this.m,Q=(r,a,n)=>this.P(u+Math.cos(a)*r,v+Math.sin(a)*r,n);
     for(let i=0;i<k;i++){ const a=a0+(a1-a0)*i/k,b=a0+(a1-a0)*(i+1)/k;
       if(r0>0) m.quad(Q(r0,a,n1),Q(r1,a,n1),Q(r1,b,n1),Q(r0,b,n1),c); else m.tri(this.P(u,v,n1),Q(r1,a,n1),Q(r1,b,n1),c);
       if(n1-n0>.02) m.quad(Q(r1,a,n1),Q(r1,a,n0),Q(r1,b,n0),Q(r1,b,n1),c); } }
@@ -132,7 +138,7 @@ export class Marco{
 // Rotulos: un solo lienzo compartido
 export class Rotulos{
   constructor(w=512,H=2048){ this.H=H; this.w=w; this.col=0; this.y=0; this.cv=document.createElement('canvas'); this.cv.width=1024; this.cv.height=H; this.g=this.cv.getContext('2d'); this.p=[];this.n=[];this.t=[]; }
-  pon(F,u0,u1,v0,v1,n,pinta){ const w=this.w,h=Math.max(20,Math.round(w*(v1-v0)/(u1-u0))); let hh=h,ww=w; const tope=Math.min(520,this.H-10); if(h>tope){hh=tope;ww=Math.round(tope*(u1-u0)/(v1-v0));}
+  pon(F,u0,u1,v0,v1,n,pinta){ n=F.avanca(u0,u1,v0,v1,n,'text',false); const w=this.w,h=Math.max(20,Math.round(w*(v1-v0)/(u1-u0))); let hh=h,ww=w; const tope=Math.min(520,this.H-10); if(h>tope){hh=tope;ww=Math.round(tope*(u1-u0)/(v1-v0));}
     if(this.y+hh+6>this.H*(1+this.col)){ this.col++; this.y=this.H*this.col; } if((this.col+1)*w>1024){ this.llenos=(this.llenos||0)+1; return; } const X=this.col*w,Y=this.y%this.H+3; this.g.save(); this.g.translate(X,Y); this.g.beginPath(); this.g.rect(0,0,ww,hh); this.g.clip(); pinta(this.g,ww,hh); this.g.restore(); this.g.drawImage(this.cv,X,Y,ww,1,X,Y-3,ww,3); this.g.drawImage(this.cv,X,Y+hh-1,ww,1,X,Y+hh,ww,3); this.y+=hh+6;
     const a=F.P(u0,v0,n),b=F.P(u1,v0,n),c=F.P(u1,v1,n),d=F.P(u0,v1,n),x0=X/1024,x1=(X+ww)/1024,y1=1-Y/this.H,y0=1-(Y+hh)/this.H,N=[-F.uz,0,F.ux];
     this.p.push(...a,...b,...c,...a,...c,...d); for(let i=0;i<6;i++)this.n.push(...N); this.t.push(x0,y0,x1,y0,x1,y1,x0,y0,x1,y1,x0,y1); }
