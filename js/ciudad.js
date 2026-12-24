@@ -12,7 +12,7 @@ import {materialAgua} from './agua.js';
 import {enRecorrido} from './recorrido.js';
 import {genero} from './tiendas.js';
 import {interiorSector,LOCALES} from './interiores.js';
-import {santJoan,terrassesPrioral} from './racons.js';
+import {santJoan,terrassesPrioral,donaBronze} from './racons.js';
 import {esFina,VIAS,HONDO,enCalzada,altura,trozoSuelo,util,PUENTE} from './piso.js';
 import * as MO from './monumentos.js';
 import {estacion,ID_EST} from './estacion.js';
@@ -94,7 +94,7 @@ export async function ciudad({taller,mob,solidos,frentes,toca,luz,tactil}){
   { const x=-152,z=-90,g=.6; if(libre(x,z,1.4)){ sm.caja(x,0,z,3,2.5,2.2,'#a8342c',g); sm.caja(x,2.5,z,3.8,.18,3,'#7a2622',g); sm.caja(x+Math.sin(g)*1.12,.9,z+Math.cos(g)*1.12,2.5,1.2,.05,'#e8dcc0',g); for(let i=0;i<8;i++)sd.caja(x+Math.sin(g)*1.16+Math.cos(g)*(i-3.5)*.3,.95+(i%2)*.5,z+Math.cos(g)*1.16-Math.sin(g)*(i-3.5)*.3,.24,.4,.03,elige(['#c8443a','#4f6f9a','#e0b04a','#5f8a4b','#f4efe2']),g); cajas.push({x,z,hx:1.5,hz:1.1,g,h:3}); } }
   { const F=Marco.entre(null,MO.FORT.A,MO.FORT.B); for(let i=0;i<6;i++){ const u=17+i*3.6; for(const n of [2.6,4.8]){ const p=F.P(u,0,n); if(libre(p[0],p[2],.9))mob.grupo(p[0],p[2],azar()*6,'#6b4634',3); } if(i%2===0){ const p=F.P(u+1.8,0,3.7); if(libre(p[0],p[2],.3))mob.sombrilla(p[0],p[2],1.75,Math.atan2(-F.uz,F.ux),'#efe2c0'); } } }
   victor(X2,Z); ample(X2,Z,arbol); mata(X2,Z,[[-672,-486],[-640,-525],[-592,-587]],arbol); plazaPrim(X2,Z); evarist(X2,Z); llibertat(X2,Z); plazaMercat(X2,Z,MO.MERC.A,MO.MERC.B); parque2({...X2,verde:(x,z)=>parq.some(a=>dentro(x,z,a.p))&&!SENDAS.some(s=>s.p.some((q,k)=>{ const b=s.p[k+1]; if(!b)return false; const dx=b[0]-q[0],dz=b[1]-q[1],t=Math.max(0,Math.min(1,((x-q[0])*dx+(z-q[1])*dz)/(dx*dx+dz*dz||1))); return Math.hypot(x-q[0]-dx*t,z-q[1]-dz*t)<2.6; }))},Z,agua);
-  santJoan(X2,Z,arbol); terrassesPrioral(X2,Z); patacada(X2,Z,arbol); placaOques({...X2,libre},Z,arbol); vilaseca({...X2,libre},Z,arbol,VIAS);
+  santJoan(X2,Z,arbol); donaBronze(X2,Z); terrassesPrioral(X2,Z); patacada(X2,Z,arbol); placaOques({...X2,libre},Z,arbol); vilaseca({...X2,libre},Z,arbol,VIAS);
   // ---- calles: farolas, coches aparcados, y lo propio de cada una
   const DE={'Carrer de Sant Llorenç':['luces','moto','jardinera'],"Carrer de l'Amargura":['ropa','maceta','bici'],'Carrer de Sant Vicenç':['hiedra','bici','moto'],'Carrer del Vapor Nou':['senyera','moto','maceta'],'Carrer de Pere Odena':['banderines','maceta','cajas'],'Carrer de Santa Anna':['ropa','maceta','bici'],'Carrer de Llovera':['luces','cipres','jardinera'],'Carrer de Monterols':['luces','cipres','jardinera'],'Carrer de Boule':['banderines','jardinera','bici'],'Carrer de la Lleona':['ropa','maceta','bici'],'Carrer dels Recs':['','maceta','moto'],'Carrer de Gras i Elies':['hiedra','maceta','cajas'],'Carrer de Santa Teresa':['ropa','jardinera','maceta'],'Carrer de Sant Elies':['senyera','maceta','moto'],'Carrer de la Perla':['banderines','maceta','moto'],'Raval de Jesús':['','moto','jardinera'],'Raval de Santa Anna':['senyera','jardinera','moto'],'Passatge de Salvador Seguí i Rubinat':['hiedra','maceta','bici']};
   const coche=(x,z,g,hex,D=sm,y=-HONDO,mod)=>carro(D,x,z,g,hex,y,mod);

@@ -1,6 +1,7 @@
 // Racons refets mirant fotos del carrer (nomes com a referencia): esglesia de Sant Joan amb la tanca i el pati, i les terrasses a l'absis de la Prioral.
 import {Marco,acabado,color,azar,semilla} from './kit.js';
 import {enCasa} from './calles.js';
+import {talla} from './talla.js';
 import {VIDA} from './ambiente.js';
 const PI=Math.PI,vive=(t,x,z,g,pose=null,props=[],look={})=>VIDA.push({t,x,z,g,pose,props,look,y:0});
 // ---- Sant Joan Baptista: neogotica de pedra irregular, sense acabar
@@ -51,3 +52,13 @@ export function terrassesPrioral(X,{circulos,libre}){ const {m,d}=X; semilla(407
   }
   // cambrers de cada bar
   for(const [x,z,g] of [[101.5,55,2.4],[111,61.5,-1.9],[111.6,71,-1.6]])if(libre(x,z,.4))vive('camarero',x,z,g,'bandeja',['bandeja']); }
+
+// ---- dona de bronze amb els bracos alcats, sobre un pedestal amb barana, al costat de la Prioral (cami de les Peixateries Velles)
+export function donaBronze(X,{circulos,cajas,libre}){ const {m,d}=X,x=110.05,z=78.15,g=-.15,B='#3d3f3a',B2='#4c4f47',PE=acabado('#bfae90',2);
+  m.caja(x,0,z,1.05,.5,1.05,PE,g); m.caja(x,.5,z,1.15,.08,1.15,'#d2c3a4',g); m.caja(x,.58,z,.62,.16,.62,PE,g); cajas.push({x,z,hx:.56,hz:.56,g,h:2.4});
+  const t=talla(m,x,.74,z,g+Math.PI/2,1.02),T=(p,n=9)=>t.tubo(p,B,{n,sub:2,ref:[0,0,1]});
+  // tunica llisa i cenyida, un genoll endavant, tors arquejat
+  T([[.02,.0,0,.15,.13],[.03,.3,.0,.125,.12],[.05,.62,.01,.135,.13],[.02,.9,.0,.165,.14],[-.03,1.02,-.01,.16,.135],[-.01,1.22,-.01,.115,.1],[.05,1.42,.0,.15,.12],[.05,1.54,.0,.165,.095],[.03,1.62,.0,.07,.065],[.03,1.72,.0,.05,.05]],11); t.bola(.05,1.83,.0,.105,B,1.18,10,8); t.bola(-.04,1.87,-.01,.1,B2,1.05,9,7); t.bola(-.13,1.84,-.01,.06,B2,1,8,6);
+  T([[.04,1.53,.15,.055],[.06,1.68,.27,.045],[.1,1.9,.3,.04],[.13,2.1,.2,.032],[.15,2.22,.1,.026],[.17,2.27,.02,.014]],7); T([[.04,1.53,-.15,.055],[.08,1.6,-.3,.045],[.16,1.72,-.42,.038],[.24,1.86,-.5,.03],[.28,1.9,-.58,.014]],7); for(const e of [-.07,.08])T([[-.05,.02,e,.05],[.06,.03,e,.05,.04],[.17,.02,e,.02,.02]],7); t.caja(0,-.02,0,.5,.05,.42,B2);
+  // baranes de ferro amb passama i testos arran de paret
+  const ba=(a,b)=>{ const L=Math.hypot(b[0]-a[0],b[1]-a[1]),h=Math.atan2(-(b[1]-a[1]),b[0]-a[0]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2]; d.caja(c[0],.92,c[1],L,.05,.05,'#24262a',h); d.caja(c[0],.12,c[1],L,.035,.035,'#24262a',h); for(let u=0;u<=L+.01;u+=.16){ const k=u/L; d.caja(a[0]+(b[0]-a[0])*k,.02,a[1]+(b[1]-a[1])*k,.024,.92,.024,'#24262a',h); } cajas.push({x:c[0],z:c[1],hx:L/2,hz:.06,g:h,h:.95}); }; ba([110.7,77.9],[111.7,77.2]); ba([109.45,78.5],[108.5,79.2]); void circulos; }
