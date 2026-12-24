@@ -16,8 +16,11 @@ for(const [x,z,s] of PASSOS){ if(!zona(x,z)&&!zona(x+4,z)&&!zona(x,z+4))continue
 for(const q of ZEBRES){ const a=q.p[0],b=q.p[q.p.length-1],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,e=.9; q.A=[a[0]-(b[0]-a[0])/L*e,a[1]-(b[1]-a[1])/L*e]; q.B=[b[0]+(b[0]-a[0])/L*e,b[1]+(b[1]-a[1])/L*e]; q.x=(a[0]+b[0])/2; q.z=(a[1]+b[1])/2; }
 const aprop=(x,z,m)=>ZEBRES.some(q=>Math.abs(q.x-x)<18&&Math.abs(q.z-z)<18&&seg(x,z,q.A,q.B)[0]<m);
 const GRANS=VIAS.filter(v=>v.c>=2.05&&!/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c})));
+const PETITS=VIAS.filter(v=>v.c<2.05||/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c||2.5})));
 // carrer amb transit (o illa de la rotonda): a peu nomes s'hi passa per la zebra
-export const vetat=(x,z)=>{ if(enRampa(x,z,.4))return true; if(Math.hypot(x-OQUES[0],z-OQUES[1])<15.4)return true; if(enCalzada(x,z)>-.15)return false; for(const {s,c} of GRANS){ if(Math.abs(s.a[0]-x)>s.L+c||Math.abs(s.a[1]-z)>s.L+c)continue; if(seg(x,z,s.a,s.b)[0]<c-.1)return !aprop(x,z,1.9); } return false; };
+export const vetat=(x,z)=>{ if(enRampa(x,z,.4))return true; if(Math.hypot(x-OQUES[0],z-OQUES[1])<15.4)return true; const ca=enCalzada(x,z); if(ca>-.15)return false; let ample=false; for(const {s,c} of GRANS){ if(Math.abs(s.a[0]-x)>s.L+c+6||Math.abs(s.a[1]-z)>s.L+c+6)continue; const d=seg(x,z,s.a,s.b)[0]; if(d<c-.1)return !aprop(x,z,1.9); if(d<c+6)ample=true; }
+  // cruilles i rotondes: la calcada es mes ampla que el carril
+  return ample&&ca<-.45&&!aprop(x,z,1.9)&&!PETITS.some(({s,c})=>Math.abs(s.a[0]-x)<s.L+c&&Math.abs(s.a[1]-z)<s.L+c&&seg(x,z,s.a,s.b)[0]<c+.4); };
 export const zebraDe=(x,z,r)=>{ let m=r,o=null; for(const q of ZEBRES)for(const e of [0,1]){ const p=e?q.B:q.A,d=Math.hypot(p[0]-x,p[1]-z); if(d<m){ m=d; o=e?[q.B,q.A]:[q.A,q.B]; } } return o; };
 // ---- semafors: dues fases per cruilla segons l'eix del carrer
 export const LLUMS=[]; const CICLE=26; let hora=0; const estat=q=>{ const t=(hora+(q.eix?CICLE/2:0))%CICLE; return t<10?2:t<12?1:0; }; // 2 verd, 1 ambre, 0 vermell
