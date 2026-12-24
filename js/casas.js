@@ -1,4 +1,5 @@
 // Casas con nombre propio fuera del Mercadal: cada una dibujada a mano mirando fotos (solo referencia). Clave: parcela del Catastro, o la esquina de la fachada si no la hay.
+import {primArcs,pedraTrios} from './blocs.js';
 import {hospital} from './hospital.js';
 import {rullCasa,gasull,mitgera25,bloc25} from './rull.js';
 import {Marco,acabado,color} from './kit.js';
@@ -158,6 +159,7 @@ S['0779704']={c:'#ece2cc',a:1,bajos:true,f(K){ const {F,D,R,T,W,H,pb,hp,pis}=K,A
   for(let j=0;j<pis;j++){ const v=pb+.1+j*hp; if(gran){ F.plano(.7,W-1.1,v,v+hp-.45,.03,'#54636f','#8496a3'); for(let u=.7;u<W-1;u+=1.27)D.caja(u-.035,u+.035,v,v+hp-.45,.03,.1,'#e9e6de'); for(let i=0;i<4;i++)if((i*3+j)%3)D.caja(.78+i*2.54,.78+i*2.54+1.15,v+hp-1.35+(i+j)%2*.35,v+hp-.45,.04,.09,'#d8d2c2'); F.caja(.45,W-.85,v-.16,v+.02,0,1.05,A); F.caja(.45,W-.85,v+.02,v+.92,.93,1.05,'#e4decf',true); for(const u of [.45,W-.97])F.caja(u,u+.12,v+.02,v+.92,0,1.05,'#e4decf',true); } else for(let i=0,n=Math.max(1,Math.round(W/2.8));i<n;i++)vano(K,(i+.5)*W/n,v+.6,1.3,1.35,{marco:A,hoja:'#e9e6de',per:'#d8d2c2',baja:.3}); }
   if(!gran)return abaix(K,W/2-1.3,W/2+1.3,2.6,'#b9bfc2'); const g=W-3; abaix(K,g-1.1,g+1.1,2.55,'#a9bccb'); F.arco(g,2.75,0,.95,.012,.05,'#8a6038',0,Math.PI,10); D.arco(g,2.75,.95,1.1,.012,.12,A,0,Math.PI,12); F.caja(g-1.25,g+1.25,2.55,2.75,.012,.12,A); for(const u of [1,4.2]){ F.plano(u,u+2.2,.9,2.5,.03,'#54636f','#8496a3'); F.caja(u-.08,u+2.28,2.5,2.62,0,.14,A); for(let k=0;k<13;k++)D.caja(u+.05+k*.175,u+.075+k*.175,.9,2.5,.1,.13,'#4a4d52'); } F.plano(7.1,8.2,.05,2.45,.03,'#6a4a34','#84614a'); }};
 S['0979501']={c:'#e6d7b4',a:1,bajos:true,net:true,f:hospital};
+S['1379201']={c:'#c9b493',a:1,bajos:true,net:true,f:primArcs}; S['1079601']={c:'#d2c1a0',a:1,net:true,f:pedraTrios};
 export const SING=S; for(const k in S)if(FACHADA[k])FACHADA[k].c=S[k].c; else if(/^\d{7}$/.test(k))FACHADA[k]={c:S[k].c,a:'e',b:'S',p:'#8a5a3c',q:null,qs:false,x:''};
 // ---- Casa Rull y Casa Gasull (Domènech i Montaner), carrer de Sant Joan
 S['1081119']={c:'#c4825f',a:6,bajos:true,net:true,f:rullCasa};
