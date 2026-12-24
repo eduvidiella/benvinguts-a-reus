@@ -106,6 +106,8 @@ const T=`
 1077723 dc9c50 e C m|1177506 f0f0ea e S b - a|1177310 c05c50 e S b s9c9490|1177309 e8c060 e S b sdcd4bc|1075341 e8dc9c e S m dcb030 a|1177308 e8e0a8 e S m s9c9890|1177305 d0b48c e W m|1377414 e4d8b8 e C m sd4c4a0
 1379201 d6cbb8 s W n sc8bca4 ar
 0984501 b89468 e W m a8a29c a|0985801 a85c48 l M b sccbc9c|1082510 e4c890 e S m|0979805 d88c50 l M b ecebe6|1476701 dcc0ac e W n e0a868|1482805 9c8468 e W m - a|1481820 ececea e S m sdcd4c4 a|1178604 e8d8c4 e S b|1082505 dcb880 e S b|1680810 b8b4a8 e W g
-1377819 c9bda8 e W n s8f8d88 n`;
+1377819 c9bda8 e W n s8f8d88 n
+1680529 e6dcc4 e M b s8f8c88 n|0883311 dcbfa0 e S m|1177302 b0483a e S g s9a7e62 r|0776320 e2ccaa e W n 26272b n|1082711 d9ccb0 e S m|0884405 cfc3ac s C b sc2b79f|1278208 e0c08c e S m e4d49a|1178610 e2dfd6 d V n s3a3a3e n|1379323 e0b890 e W n sd8b488|0884402 7d4a40 l M b - n|1480903 d6c496 d C m s4c4644 a|1277915 a89c8c e C v b08a68|1278811 cdbfa8 e S m s9a8878|0982510 b0664e l G v|1278807 e0d8cc e S m s8a6a5c|1476702 dccfb0 d C m s6b3a30 r
+1483705 e6b8a4 e S m sb8ac98|1376921 b8a494 d W b sb0a698 rn|1278806 d6d0c4 e W b s7a5a3c n|0984704 9a5a4c l S b e8c888 r|1281507 a8505a e S m d8b490 r|1277951 b0a48c e W m sa89c84 a|1179125 d89868 e S m - r|1276439 c0bcb0 d V n - n|1480904 d98a68 d S m sc8bca4 r|1779225 d4d6da e V n scbab7c n|1678910 dccdb0 e W b s8a5a48 n|0884404 eceae6 e S n seceae6`;
 const PER={m:'#8a5a3c',v:'#3f7a55',g:'#8a8c8e',b:'#e6e0d2',n:'#2f2d33',k:'#8c3f34',o:'#c47a3a',a:'#5a86a8'};
 export const FACHADA={}; for(const l of T.split(/[|\n]/)){ const [r,c,a,b,p,q,x]=l.trim().split(/\s+/); if(r)FACHADA[r]={c:'#'+c,a,b,p:PER[p],q:q&&q!=='-'?'#'+q.replace(/^s/,''):null,qs:!!q&&q[0]==='s'&&q.length===7,x:x||''}; }
