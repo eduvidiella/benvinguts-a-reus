@@ -41,3 +41,11 @@ const palau=(K,o)=>{ const {F,D,R,W,H,f}=K,n=Math.max(1,Math.round(W/3.7)),w=W/n
   F.caja(-.1,W+.1,H-.5,H-.2,0,.45,o.k); F.caja(-.15,W+.15,H-.2,H+.12,-.3,.75,o.k,true); };
 export const doctorRobert=K=>palau(K,{s:1481807,b:acabado('#dcb060',1),p:acabado('#d9c09a',1),k:'#d8c4a2',r:'#33323a',m:'#8b949b'});
 export const pedraLlovera=K=>palau(K,{s:1279805,b:acabado('#b79f7f',2),p:acabado('#bfa684',1),k:'#c4ad8b',r:'#b9a07c',m:'#3f6a4c'});
+// carrer de Sant Vicenc: totxo vermellos, finestres en fila amb plafons crema, balcons llargs d'obra i semisoterrani amb finestra correguda
+export const totxoFila=K=>{ const {F,D,W,H}=K,n=Math.max(1,Math.round(W/6.4)),w=W/n,L=acabado('#c9805c',6),CR='#e4d8c2',v0=3.5,np=Math.max(1,Math.round((H-v0-.4)/2.95)),hp=(H-v0-.4)/np; semilla(1281535+Math.round(W)); F.plano(0,W,0,H,.0125,L); F.plano(0,W,0,1.05,.03,acabado('#d8bf98',2)); F.caja(-.05,W+.05,H-.1,H+.12,-.2,.4,CR);
+  for(let i=0;i<n;i++){ const a=i*w,q=w/2;
+    if(W>6&&i%3===1){ F.caja(a+.35,a+1.55,0,2.75,.02,.08,'#a9a7a2'); D.caja(a+.92,a+.96,.05,2.7,.08,.1,'#6d6d6b'); D.caja(a+1.08,a+1.12,1,1.4,.08,.16,'#3a3a3c'); }
+    F.plano(a+q*.55,a+w-.3,1.75,2.75,.04,VI,VI2); F.caja(a+q*.5,a+w-.25,1.65,1.75,.02,.12,CR); for(let k=0;k<=4;k++){ const u=a+q*.55+(w-.3-q*.55)*k/4; D.caja(u-.03,u+.03,1.75,2.75,.04,.09,k%4?'#5d5a55':CR); }
+    for(let j=0;j<np;j++){ const v=v0+j*hp+.75,h=1.25,m=(i%2===0);
+      if(m){ const x0=a+.5,x1=a+w-.5,s=(x1-x0)/5; F.plano(x0,x1,v,v+h,.03,CR); for(let k=0;k<5;k+=2){ const u=x0+k*s; F.plano(u,u+s,v,v+h,.05,VI,VI2); D.caja(u+s/2-.02,u+s/2+.02,v,v+h,.05,.09,'#d9d6cf'); const y=azar(); if(y<.7)F.plano(u,u+s,v+h*(.2+y*.8),v+h,.07,'#dedad0'); } F.caja(x0-.05,x1+.05,v-.09,v,0,.1,CR); }
+      else { const x0=a+.25,x1=a+w-.25,b=v-.72; for(const u of [a+w*.28,a+w*.72]){ F.plano(u-.75,u+.75,b,b+2.1,.04,VI,VI2); D.caja(u-.02,u+.02,b,b+2.1,.04,.09,'#d9d6cf'); if(azar()<.5)F.plano(u-.75,u+.75,b+1.2,b+2.1,.06,'#dedad0'); } F.caja(x0,x1,b-.2,b,0,.95,CR); D.caja(x0,x1,b+.92,b+.98,.88,.94,'#6a5a50'); D.caja(x0,x1,b+.06,b+.1,.89,.93,'#6a5a50'); for(let u=x0;u<=x1;u+=.14)D.caja(u-.011,u+.011,b+.08,b+.94,.9,.92,'#6a5a50'); for(const u of [x0,x1])D.caja(u-.02,u+.02,b+.92,b+.98,0,.94,'#6a5a50'); } } } };
