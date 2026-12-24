@@ -17,7 +17,7 @@ const VIVOS=['#c8443a','#e0a63a','#3f7f9a','#5d8f5a','#8a5a86','#e8dcc4','#d9789
 const FUENTE={libros:'bold 60px Georgia',comer:'italic bold 60px Georgia',pan:'italic bold 60px Georgia',joyas:'60px Georgia',ropa:'60px "Trebuchet MS",Arial',moviles:'bold 60px Arial',gafas:'bold 60px Arial'};
 const PARED=['#efe6d6','#e4d2b4','#d8dcd4','#e8d8cc','#cfd8dc','#ead9b8','#d9c8bc','#f2eee6'],OSC=['#8a6a50','#6f5a4c','#5f6a62','#7a5048','#a08464'];
 // F: malla de lejos · D: malla de cerca (genero) · R: rotulos
-export function tienda(F,D,R,u0,u1,s,toldo,D2=D){ if(PROPIS[s.n]&&u1-u0>({Farinus:1.4,'La Presó':2.4}[s.n]||3.2))return PROPIS[s.n](F,D,R,u0,u1,s);
+export function tienda(F,D,R,u0,u1,s,toldo,D2=D){ if(PROPIS[s.n]&&u1-u0>({Farinus:1.4,'Dietètica casa Pia':1.65,'Casa Pia':2.4,'Casa Pía':1.9,'Amarena':2.6,'La Presó':2.4}[s.n]||3.2))return PROPIS[s.n](F,D,R,u0,u1,s);
   const [fondo,letra,marco]=estilo(s),g=DE[s.n]||genero(s.t),fam=familia(g),sem=[...s.n].reduce((a,c)=>a*7%9999+c.charCodeAt(0),3); semilla(sem); const w=u1-u0,claro=['frascos','clinica','moviles','gafas','zapatos','ordenadores','joyas','nino'].includes(g);
   F.caja(u0,u1,0,3.45,0,.07,marco); F.caja(u0,u1,2.72,3.4,.07,.2,fondo); F.caja(u0,u1,0,.14,.07,.16,'#6b645c');
   // puerta a un lado o en medio, zocalo alto o bajo: ninguna fachada de tienda igual que la vecina
