@@ -1027,6 +1027,7 @@ export const AREAS=[
 {"k":"juegos","id":1282520734,"n":"","p":[[-717.6,121.2],[-713.8,115.3],[-707.2,119.6],[-710.3,125.4]]}
 ];
 export const SENDAS=[
+{"k":"cebra","p":[[10.5,254.4],[14.5,259.8]]},
 {"k":"escalera","p":[[-498,-162.1],[-496.5,-155]]},
 {"k":"escalera","p":[[-450.9,-169.1],[-449.2,-161.8]]},
 {"k":"cebra","p":[[-343.5,3],[-341.6,2.5],[-339.5,1.7]]},
@@ -2239,6 +2240,10 @@ export const NODOS=[
 ["bus",-615.4,99.2]
 ];
 export const COMERCIOS2=[
+{"n":"Elegancia","t":"hairdresser","p":[-140,28.4]},
+{"n":"Centre Dental Milenium","t":"dentist","p":[-54,187]},
+{"n":"Oliva","t":"hairdresser","p":[40,86]},
+{"n":"La Galia Viatges","t":"travel_agency","p":[164,80]},
 {"n":"RACC","t":"travel_agency","p":[-533.6,-114.3]},
 {"n":"Tabacs","t":"tobacco","p":[-547.5,-106.5]},
 {"n":"Galma","t":"clothes","p":[-558.4,-80.5]},
@@ -2704,8 +2709,8 @@ export const COMERCIOS2=[
 {"n":"Joiart","t":"jewelry","p":[-106.9,116]},
 {"n":"BitBase","t":"bureau_de_change","p":[-104,121.2]},
 {"n":"argentum","t":"yes","p":[-119.9,131.8]},
-{"n":"Audika","t":"hearing_aids","p":[-114.8,136.7]},
-{"n":"Tecnophone","t":"mobile_phone","p":[-111.7,140.5]},
+{"n":"Audika","t":"hearing_aids","p":[-117,133]},
+{"n":"Tecnophone","t":"mobile_phone","p":[-112.6,137.4]},
 {"n":"Farregrup","t":"office","p":[-100.4,153.8]},
 {"n":"Catarinetes","t":"clothes","p":[-100.5,106.1]},
 {"n":"Loterías y Apuestas del Estado","t":"lottery","p":[-119.3,92.1]},

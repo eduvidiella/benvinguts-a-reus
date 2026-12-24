@@ -15,8 +15,8 @@ export const ZEBRES=SENDAS.filter(s=>s.k==='cebra').map(s=>({p:s.p,sem:false}));
 for(const [x,z,s] of PASSOS){ if(!zona(x,z)&&!zona(x+4,z)&&!zona(x,z+4))continue; const q=via(x,z,5); if(!q)continue; const v=ZEBRES.find(o=>seg(q.x,q.z,o.p[0],o.p[o.p.length-1])[0]<5); if(v){ v.sem=v.sem||!!s; continue; } const w=q.c+.35,nx=-q.s.uz,nz=q.s.ux; ZEBRES.push({p:[[q.x-nx*w,q.z-nz*w],[q.x+nx*w,q.z+nz*w]],sem:!!s}); }
 for(const q of ZEBRES){ const a=q.p[0],b=q.p[q.p.length-1],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,e=.9; q.A=[a[0]-(b[0]-a[0])/L*e,a[1]-(b[1]-a[1])/L*e]; q.B=[b[0]+(b[0]-a[0])/L*e,b[1]+(b[1]-a[1])/L*e]; q.x=(a[0]+b[0])/2; q.z=(a[1]+b[1])/2; }
 const aprop=(x,z,m)=>ZEBRES.some(q=>Math.abs(q.x-x)<18&&Math.abs(q.z-z)<18&&seg(x,z,q.A,q.B)[0]<m);
-const GRANS=VIAS.filter(v=>v.c>=2.05&&!/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c})));
-const PETITS=VIAS.filter(v=>v.c<2.05||/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c||2.5})));
+const RAV=/^(Plaça de Prim|Raval de )/; const GRANS=VIAS.filter(v=>(v.c>=2.05||v.c>1.5&&RAV.test(v.n))&&!/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c})));
+const PETITS=VIAS.filter(v=>v.c>0&&v.c<2.05&&!RAV.test(v.n)||/Cailà/.test(v.n)).flatMap(v=>v.s.map(s=>({s,c:v.c||2.5})));
 // carrer amb transit (o illa de la rotonda): a peu nomes s'hi passa per la zebra
 export const vetat=(x,z)=>{ if(enRampa(x,z,.4))return true; if(Math.hypot(x-OQUES[0],z-OQUES[1])<15.4)return true; const ca=enCalzada(x,z); if(ca>-.15)return false; let ample=false; for(const {s,c} of GRANS){ if(Math.abs(s.a[0]-x)>s.L+c+6||Math.abs(s.a[1]-z)>s.L+c+6)continue; const d=seg(x,z,s.a,s.b)[0]; if(d<c-.1)return !aprop(x,z,1.9); if(d<c+6)ample=true; }
   // cruilles i rotondes: la calcada es mes ampla que el carril
