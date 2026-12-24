@@ -53,7 +53,7 @@ export async function ciudad({taller,mob,solidos,frentes,toca,luz,tactil}){
   await avis(0.337,.6);
   { const pd=(q,f)=>{ const u=(q[0]-f.a[0])*f.F.ux+(q[1]-f.a[1])*f.F.uz,k=Math.max(0,Math.min(f.L,u)); return [Math.hypot(q[0]-f.a[0]-f.F.ux*k,q[1]-f.a[1]-f.F.uz*k),k]; }; const ya=new Set(COMERCIOS.filter(s=>Math.hypot(...s.p)<130).map(s=>s.n)); for(const s of COMERCIOS2){ if(ya.has(s.n)||NOTIENDA.includes(s.t)||genero(s.t)==='nada')continue; let m=null,md=13; for(const f of lista){ if(f.esp||f.lejos||f.t.length>=f.cap||Math.abs(f.x-s.p[0])>f.L||Math.abs(f.z-s.p[1])>f.L+13)continue; const q=pd(s.p,f); if(q[0]<md){md=q[0];m=[f,q[1]];} } if(m&&!m[0].t.some(o=>o.s.n===s.n))m[0].t.push({s,u:m[1]}); } }
   // ---- sectores
-  const LS=40,sec=new Map(); for(const f of lista){ const i=Math.floor(f.x/LS),j=Math.floor(f.z/LS),k=K(i,j); if(!sec.has(k))sec.set(k,{f:[],x:0,z:0,r:0,vivo:null}); const s=sec.get(k); s.f.push(f); f.tr=tramos(f.F); f.t.sort((a,b)=>a.u-b.u); }
+  const LS=40,sec=new Map(); for(const f of lista){ const i=Math.floor(f.x/LS),j=Math.floor(f.z/LS),k=K(i,j); if(!sec.has(k))sec.set(k,{f:[],x:0,z:0,r:0,vivo:null}); const s=sec.get(k); s.f.push(f); f.tr=tramos(f.F); if(f.e.id===1183856741)f.lejos=false; f.t.sort((a,b)=>a.u-b.u); }
   await avis(0.384,.6);
   for(const s of sec.values()){ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(const f of s.f)for(const q of [f.a,f.b]){ x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]); } s.x=(x0+x1)/2;s.z=(z0+z1)/2;s.r=Math.hypot(x1-x0,z1-z0)/2; }
   // version sencilla de cada manzana, para verla de lejos: tambien se hace por orden de cercania
