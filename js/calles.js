@@ -202,7 +202,7 @@ export function viste(mob){ semilla(91); mob.circulos.push(...estorbos); const {
   // arboleda junto a la Purissima (posiciones de OSM)
   for(const [x,z] of [[-21.8,99],[-19.2,104.2],[-17.3,107.2],[-21.4,101.2],[-24.5,103]]){ m.prisma(x,z,.62,.62,0,.12,8,"#6d5a48"); m.prisma(x,z,.16,.1,.1,2.9,6,"#6b4c38"); m.bola(x,3.9,z,1.35,"#5f8a4b",7,5,.95); m.bola(x+.5,4.6,z-.3,.95,"#74a058",6,4,.9); m.bola(x-.6,3.5,z+.4,.8,"#527a42",6,4,.9); circulos.push({x,z,r:.22,h:9}); }
   mob.cierresCalle.push(...[[[21,-107.3],[23.7,-106.8]],[[41,-101.5],[43.3,-101]],[[-35.5,103.8],[-12,108.8]],[[97,111.2],[93.4,116]],[[99.8,102.3],[98.6,107]],[[53,-96.2],[58,-93.5]],[[99.3,47],[92.2,60]],[[105,-31.8],[108,-20.2]],[[-55.2,-95],[-64.8,-88.7]],[[-105.5,30.2],[-104.6,34]]].map(([A,B])=>({A,B})).filter(({A,B})=>!enRecorrido((A[0]+B[0])/2,(A[1]+B[1])/2,-.5)));
-  const {setos,obra,bolardos,muro}=mob.cierre; mob.cierresCalle.forEach(({A,B},i)=>{ const L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(2,Math.round(L/1.25)); if(i%3===0)obra(A,B,n); else if(i%3===1)setos(A,B,n); else { bolardos(A,B,n+1); obra(A,B,n); } });
+  const {setos,bolardos,muro}=mob.cierre; mob.cierresCalle.forEach(({A,B},i)=>{ const L=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(2,Math.round(L/1.25)); if(i%3||L>11)setos(A,B,n); else { bolardos(A,B,n+1); muro(A,B); } });
   // bancos y jardineras de las placetas
   for(const [x,z,g] of [[66,42,2.4],[58,36,2.4],[66,103.5,2.6],[84,107,2.8],[66.6,-98.6,.6]])if(cabe(x,z,1.2)&&zona(x,z))banco(x,z,g); for(const [x,z] of [[61.5,39],[70,46],[63,90.5],[79,107]])if(cabe(x,z,1))maceta(x,z,.75,['#c23a4a','#e0a63a'][Math.round(x)%2]); }
 // rutas de paseo por el eje de las calles

@@ -6,8 +6,8 @@ import {enCasa} from './calles.js';
 import {resuelve} from './fisica.js';
 const el=l=>l[Math.floor(Math.random()*l.length)];
 // com de transitat es cada carrer i a quina velocitat s'hi va (m/s)
-const PES=n=>/Prat de la Riba|Santa Anna|Companys|Carrer (de )?Sant Joan|Cailà/.test(n)?3:/Sunyer|Vilaseca|Oques|Robuster|Folguera|Jesus|Pallol|Sant Pere/.test(n)?2:1;
-const VEL=n=>/Vilaseca|Sunyer/.test(n)?9:/Prat|Companys|Sant Joan|Cailà|Riudoms/.test(n)?7.6:/Raval|Prim|Amargura|Vapor|Llorenç/.test(n)?5.6:6.6;
+const PES=n=>/Prat de la Riba|Santa Anna|Companys|Carrer (de )?Sant Joan|Cailà/.test(n)?3:/Sunyer|Rebull|Mata|Vilaseca|Oques|Robuster|Folguera|Jesus|Pallol|Sant Pere/.test(n)?2:1;
+const VEL=n=>/Vilaseca|Sunyer|Passeig de Mata/.test(n)?9:/Prat|Companys|Sant Joan|Cailà|Riudoms/.test(n)?7.6:/Raval|Prim|Amargura|Vapor|Llorenç/.test(n)?5.6:6.6;
 export const VIES=TRAMS.map(([a,b,n,P])=>{ const l=[0]; for(let i=1;i<P.length;i++)l.push(l[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1])); return {a,b,n,P,l,L:l[l.length-1],pes:PES(n),vel:VEL(n),seg:[],ant:[]}; });
 for(const v of VIES)for(const w of VIES)if(v.b===w.a&&!(w.b===v.a&&VIES.some(o=>o.a===v.b&&o!==w))){ v.seg.push(w); w.ant.push(v); }
 const punt=(v,l)=>{ let i=1; while(i<v.l.length-1&&v.l[i]<l)i++; const t=(l-v.l[i-1])/(v.l[i]-v.l[i-1]||1),a=v.P[i-1],b=v.P[i]; return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]; };

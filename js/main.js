@@ -26,10 +26,12 @@ import {PORTES} from './calles.js';
 import {aspecto as visita} from './barrio.js';
 import {enMovil,material as matSuelo} from './piso.js';
 import {avis} from './carrega.js';
+import {boira} from './boira.js';
 import {PARADOS,PASEANTES} from './vecinos.js';
 const $=i=>document.getElementById(i);
 const TACTIL=matchMedia('(pointer:coarse)').matches;
 const ren=new T.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'}); ren.shadowMap.enabled=true; ren.shadowMap.type=T.PCFShadowMap; ren.info.autoReset=false; ren.debug.checkShaderErrors=false; await avis(.1,1.2);
+boira();
 // Sombras en dos mapas: el 0 guarda lo inmovil (se calcula una vez) y el 1 lo que se mueve (cada fotograma). La luz del sol se multiplica por ambos.
 { const c=T.ShaderChunk.lights_fragment_begin,a=c.indexOf('directLight.color *= ( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap[ i ]'),b=c.indexOf(';',a)+1; if(a<0)console.error('sombras: version de three no prevista');
 // primero cuatro muestras; solo en el borde de una sombra se afina con mas. En sombra o de espaldas al sol no se consulta nada mas.
