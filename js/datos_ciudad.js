@@ -2176,7 +2176,7 @@ export const COMERCIOS2=[
 {"n":"Àrea transacció immobiliària","t":"office","p":[-186.1,-259]},
 {"n":"Caixabank","t":"bank","p":[-301.9,-312.2]},
 {"n":"Caixabank","t":"atm","p":[-310.8,-288.7]},
-{"n":"Drim","t":"toys","p":[-514.4,-110.9]},
+{"n":"Occident","t":"insurance","p":[-514.4,-110.9]},
 {"n":"Guàrdia Urbana de Reus","t":"police","p":[-427,-108.8]},
 {"n":"Clarel","t":"chemist","p":[-431.2,-186.4]},
 {"n":"Farmàcia Roig Rovira, Cristina","t":"pharmacy","p":[-418.7,-272.7]},
