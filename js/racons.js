@@ -87,7 +87,8 @@ export function placetaConstanti(X,{circulos,cajas,libre},pl,dentro){ const {m,d
   const taula=(x,z,g,e,k)=>{ if(e===1)m.prisma(x,z,.37,.37,.7,.735,14,TA[e]); else m.caja(x,.7,z,.74,.04,.74,TA[e],g); m.prisma(x,z,.035,.035,.03,.7,6,'#2a2a2e'); m.prisma(x,z,.24,.2,0,.03,8,'#2a2a2e'); circulos.push({x,z,r:.42,h:.75});
     const L=[[.17,.13],[-.17,.12],[.03,-.2],[-.2,-.14]]; for(let i=0;i<2+k%3;i++){ const [a,b]=L[i],o=(k+i+e)%5; if(o===0){ d.prisma(x+a,z+b,.03,.036,.74,.87,8,'#e9b23a'); d.prisma(x+a,z+b,.037,.037,.87,.895,8,'#fbf6e8'); } else if(o===1)d.prisma(x+a,z+b,.03,.036,.74,.85,8,'#8a2434'); else if(o===2){ d.prisma(x+a,z+b,.085,.1,.74,.76,10,'#f4f1ea'); for(let j=0;j<3;j++)d.bola(x+a+(j-1)*.035,.78,z+b+(j%2)*.03,.026,j%2?'#c9923f':'#b5472e',5,4); } else if(o===3){ d.prisma(x+a,z+b,.11,.13,.74,.757,12,'#b98a55'); d.caja(x+a,.757,z+b,.13,.025,.07,'#e0b070',k); } else { d.prisma(x+a,z+b,.028,.028,.74,.88,7,'#3f6a3a'); d.prisma(x+a,z+b,.028,.011,.88,.97,7,'#3f6a3a'); } } };
   const TIP=['joven','','joven','mayor','turista','','joven'],taules=[]; let k=0,gent=0;
-  for(let j=0;j<7;j++)for(let i=0;i<13;i++){ const u=-3.6+i*2.12+(j%2)*.3,n=3.5+j*2.12,[x,z]=P(u,n); if(j===3&&i%5===4)continue;
+  for(let j=0;j<5;j++)for(let i=0;i<8;i++){ const u=-3.4+i*2.1+Math.floor(i/2)*1.35,n=3.9+j*3.15,[x,z]=P(u,n); // de dues en dues, amb passadissos de metre i mig a banda i banda
+   
     if(!dentro(x,z,pl)||[[.8,0],[-.8,0],[0,.8],[0,-.8]].some(([a,b])=>!dentro(x+a,z+b,pl))||!libre(x,z,1.02))continue; const b=Math.hypot(x+126.5,z-22)<8.6?2:u>13?1:0,g=fg+(azar()-.5)*.5; taules.push([x,z,b]); taula(x,z,g,b,k);
     const N=[4,3,4,2][k%4],plena=[4,3,3,2,4,0,3][k%7]; for(let q=0;q<N;q++){ const a=g+q*2*PI/N,cx=x+Math.sin(a)*.76,cz=z+Math.cos(a)*.76; cadira(cx,cz,a+PI,b); if(q<plena&&gent<64){ gent++; vive(TIP[(k*3+q)%7],cx,cz,a+PI,q===1&&k%5===0?'movilS':null,q===1&&k%5===0?['movil']:[],{sentado:true,mochila:null}); } } k++; }
   // para-sols entre taules
